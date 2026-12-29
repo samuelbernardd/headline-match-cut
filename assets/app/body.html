@@ -1,0 +1,39 @@
+<div id="boot"><p>Loading typefaces…</p></div>
+<header>
+  <h1>Headline Match Cut</h1>
+  <div class="seg" id="asp" role="group" aria-label="Aspect ratio"><button data-a="9:16">9:16</button><button data-a="4:5">4:5</button><button data-a="16:9">16:9</button></div>
+  <button id="undo" title="Undo (Cmd or Ctrl + Z)">Undo</button><button id="redo">Redo</button>
+  <span class="sp"></span>
+  <button id="open" title="Open a saved project or a text pack">Open</button><button id="save" title="Save this project as a file">Save</button><input type="file" id="file" accept=".json,application/json" hidden>
+  <button id="review" class="edge">Review text</button><button id="export" class="go">Export</button>
+</header>
+<main>
+  <div class="left">
+    <div id="stage"><canvas id="view" aria-label="Animation preview. Click to play or pause."></canvas><span id="prep" role="status"></span><span id="toast" role="status"></span><button id="exitfs">Exit full screen</button></div>
+    <div class="dock">
+      <div class="trans">
+        <button id="pcut" title="Previous cut (Shift + Left)" aria-label="Previous cut"><svg viewBox="0 0 18 18"><path d="M2 3h2v12H2zM16 3v12L5 9z"/></svg></button>
+        <button id="pf" title="Back one frame (Left)" aria-label="Back one frame"><svg viewBox="0 0 18 18"><path d="M13 3v12L4 9z"/></svg></button>
+        <button id="play" class="solid" title="Play or pause (Space)" aria-label="Play"></button>
+        <button id="nf" title="Forward one frame (Right)" aria-label="Forward one frame"><svg viewBox="0 0 18 18"><path d="M5 3v12l9-6z"/></svg></button>
+        <button id="ncut" title="Next cut (Shift + Right)" aria-label="Next cut"><svg viewBox="0 0 18 18"><path d="M14 3h2v12h-2zM2 3v12l11-6z"/></svg></button>
+        <span id="time"></span><span id="what"></span>
+        <button id="lock" class="edge" title="Keep this cut when regenerating (L)">Lock cut</button><button id="remove" class="edge" title="Remove this cut (Delete)">Remove cut</button><button id="full" class="edge" title="Full screen (F)">Full screen</button>
+      </div>
+      <div class="scrub"><canvas id="tl"></canvas><input type="range" id="seek" min="0" value="0" step="1" aria-label="Timeline"><i></i></div>
+      <div id="film" aria-label="Cuts"></div>
+    </div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+<dialog id="rv" aria-labelledby="rvh"><div class="dh"><h2 id="rvh">Review text</h2><div class="seg" id="rvt" role="group" aria-label="View"><button data-t="cuts">Cut by cut</button><button data-t="text">Passages</button><button data-t="small">Small print</button></div><button id="rvcopy" class="edge">Copy all text</button><button id="rvx" class="solid">Done</button></div><div class="db" id="rvb"></div></dialog>
+<dialog id="ex" aria-labelledby="exh"><div class="dh"><h2 id="exh">Export</h2><button id="exx" class="edge">Close</button></div><div class="db" id="exb">
+  <fieldset><legend>Format</legend><select id="xf" aria-label="Format"><option value="mp4">MP4 video</option><option value="webm">WebM video</option><option value="seq">PNG image sequence, every frame (ZIP)</option><option value="cuts">PNG stills, one per cut (ZIP)</option><option value="png">PNG of the frame on screen</option></select></fieldset>
+  <fieldset><legend>Aspect ratios</legend><div class="chips" id="xa"><button data-a="9:16">9:16</button><button data-a="4:5">4:5</button><button data-a="16:9">16:9</button><button id="xall">All three</button></div></fieldset>
+  <fieldset><legend>Size and quality</legend><div class="two"><select id="xs" aria-label="Resolution"><option value="1">1080p</option><option value="2">4K</option></select><select id="xfps" aria-label="Frame rate"><option value="24">24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option><option value="60">60 fps</option></select><select id="xq" aria-label="Video quality"><option value="0.6">Social</option><option value="1" selected>High</option><option value="2">Master</option></select></div><p class="note" id="xn"></p></fieldset>
+  <div class="two"><button id="xgo" class="go">Export</button><button id="xcancel" class="edge" hidden>Cancel</button></div>
+  <div id="xp" hidden><div class="bar"><i></i></div><p class="note" id="xpt" role="status"></p></div>
+  <div id="xo"></div>
+  <p class="note">Exports are silent and contain only the animation. MP4 and WebM need a browser with video encoding: current Chrome, Edge or Safari, or Firefox on a computer. PNG works everywhere.</p>
+  <button id="solo" class="edge">Download this app as a standalone HTML file</button><p class="note">The standalone file works offline and holds every typeface and exporter.</p>
+</div></dialog>
