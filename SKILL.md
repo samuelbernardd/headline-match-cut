@@ -73,6 +73,12 @@ Give them the video and the HTML file. Mention that:
 
 If you publish the HTML as a Claude artifact, it needs the `downloads` capability or its Save buttons will not work.
 
+## If they want a Mac app
+
+On a Mac, `zsh mac/build.sh ~/Applications` makes a double-clickable app with the built-in text. To put their own film's page inside, add it as the second argument: `zsh mac/build.sh ~/Applications my-word-match-cut.html`. It needs Apple's command line tools and will not replace an app that is already there. Someone who does not want to build it can download it from the project's releases page: https://github.com/samuelbernardd/headline-match-cut/releases/latest
+
+An app built on their own Mac opens normally. A downloaded copy, or one sent to someone else, shows a security warning at first launch because it has no paid Apple signature. The README explains the approval step. Do not remove quarantine flags or change security settings for them.
+
 ## Changing things
 
 - **Wording:** edit the pack and rebuild. Single lines can also be edited in the app under Review text.

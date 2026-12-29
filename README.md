@@ -4,9 +4,10 @@ Keep one word locked in the centre of the frame while newspapers, magazines, pos
 
 ![Twelve frames from a film for the word Coffee, with the word in the same place on every page](docs/preview.jpg)
 
-It works two ways:
+It works three ways:
 
 - **As an app.** [Open it in your browser](https://samuelbernardd.github.io/headline-match-cut/), or download [`docs/index.html`](docs/index.html) to use it offline. Nothing you type leaves your computer.
+- **As a Mac app.** [Download it](https://github.com/samuelbernardd/headline-match-cut/releases/latest), with its own icon and window. See [Mac app](#mac-app) for the first launch.
 - **As a skill for Claude.** Ask for "a match cut for the word Midnight, for our album launch". Claude writes original headlines and articles about your subject, then renders the video.
 
 ## What it does
@@ -18,6 +19,23 @@ It works two ways:
 - No watermark, account or tracking
 - Every line of text can be reviewed, edited or removed before export
 - A reduced flashing option
+
+## Mac app
+
+Needs macOS 13.3 or later, on Apple silicon or Intel.
+
+1. Download `Headline-Match-Cut-Mac.zip` from the [latest release](https://github.com/samuelbernardd/headline-match-cut/releases/latest) and double-click it to unzip.
+2. Drag **Headline Match Cut** into your Applications folder and open it.
+3. The first time, macOS will say it cannot check the app, because it is not signed with a paid Apple developer account. If you are happy to trust it, open **System Settings > Privacy & Security**, scroll down and choose **Open Anyway**. You only do this once.
+
+Prefer not to trust a download? Build the same app yourself from the source here. It takes a few seconds and needs Apple's free command line tools:
+
+```bash
+git clone https://github.com/samuelbernardd/headline-match-cut
+zsh headline-match-cut/mac/build.sh ~/Applications
+```
+
+The app runs offline and remembers your last project. It makes MP4 most reliably; its WebM export can skip frames.
 
 ## Install the skill
 
