@@ -125,3 +125,4 @@ aside textarea.ctx{height:104px}
 .crop{position:relative;touch-action:none;cursor:crosshair;max-height:52vh;overflow:auto;background:var(--field)}.crop img{display:block;width:100%;user-select:none;-webkit-user-drag:none}.crop i{position:absolute;border:3px solid var(--hi);box-shadow:0 0 0 1px #0c0c0b,inset 0 0 0 1px #0c0c0b;pointer-events:none}
 @media (max-width:760px){#rvt{order:3}}
 aside section>button.wide+button.wide{margin-top:6px}aside details+button.wide{margin-top:8px}
+#csize{display:inline-flex;align-items:center;gap:6px;color:var(--mute)}#csize[hidden]{display:none}#csize input{width:84px;color:var(--ink)}

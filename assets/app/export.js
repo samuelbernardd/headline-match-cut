@@ -30,12 +30,12 @@ async function codec(kind, w, h, fps, q) {
 }
 /* Renders frame f of the sequence at any size. Pages are printed once per cut and reused. */
 function renderer(cfg, seq, asp, s) {
-  const A = Engine.ASPECTS[asp], c = Engine.mk(A.w * s, A.h * s), pages = new Map(), page = i => { let p = pages.get(i); if (!p) { p = Engine.bake(seq.cards[i], asp, s, cfg); pages.set(i, p); for (const k of pages.keys()) if (k < i - 1 || k > i + 1) pages.delete(k); } return p; };
+  const A = Engine.ASPECTS[asp]; s *= A.k || 1; const c = Engine.mk(A.w * s, A.h * s), pages = new Map(), page = i => { let p = pages.get(i); if (!p) { p = Engine.bake(seq.cards[i], asp, s, cfg); pages.set(i, p); for (const k of pages.keys()) if (k < i - 1 || k > i + 1) pages.delete(k); } return p; };
   return {canvas: c, draw(f) { const i = Engine.cardAt(seq, f), moving = i > 0 && f - seq.starts[i] < (seq.moves[i]?.land || 0), prev = moving ? page(i - 1) : null; Engine.compose(c.g, page(i), seq, f, s, asp, cfg, prev); return c; }};
 }
 async function video(kind, cfg, seq, asp, s, q, on, stop) {
   const R = renderer(cfg, seq, asp, s), {width: w, height: h} = R.canvas, fps = cfg.fps, conf = await codec(kind, w, h, fps, q);
-  if (!conf) return kind === 'webm' && window.MediaRecorder && R.canvas.captureStream ? realtime(R, seq, fps, q, on, stop) : Promise.reject(new Error(`This browser cannot encode ${kind === 'mp4' ? 'MP4 (H.264)' : 'WebM'} at ${w} × ${h}. ${s > 1 ? 'Try 1080p, or' : 'Try'} ${kind === 'mp4' ? 'WebM' : 'MP4'}, or the PNG sequence.`));
+  if (!conf) return kind === 'webm' && window.MediaRecorder && R.canvas.captureStream ? realtime(R, seq, fps, q, on, stop) : Promise.reject(new Error(`This browser cannot encode ${kind === 'mp4' ? 'MP4 (H.264)' : 'WebM'} at ${w} × ${h}. ${s > 1 ? 'Try the standard size, or' : 'Try'} ${kind === 'mp4' ? 'WebM' : 'MP4'}, or the PNG sequence.`));
   const M = kind === 'mp4' ? Mp4Muxer : WebMMuxer, target = new M.ArrayBufferTarget();
   const mux = new M.Muxer(kind === 'mp4' ? {target, video: {codec: 'avc', width: w, height: h, frameRate: fps}, fastStart: 'in-memory'} : {target, video: {codec: conf.codec.startsWith('vp09') ? 'V_VP9' : conf.codec === 'vp8' ? 'V_VP8' : 'V_AV1', width: w, height: h, frameRate: fps}});
   let err = null, got = 0; const enc = new VideoEncoder({output: (c, m) => { try { mux.addVideoChunk(c, m); got++; } catch (e) { err = e; } }, error: e => err = e}); enc.configure(conf);
