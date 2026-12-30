@@ -35,6 +35,12 @@ Patterns in `writer.txt` are complete, hand-written lines with a few alternative
 
 For every cut, nine candidates are drawn up (layout, typeface, paper) and the one least like its neighbours and least used so far wins. `STOCK` lists which papers suit which layouts, so combinations stay believable.
 
+## Canvas sizes
+
+Every page is laid out with a short side of 1080 units, then printed at the size asked for. So a custom canvas keeps the same type sizes and margins as the presets, and wide ones gain columns (`nc()`) instead of stretching. `setSize()` holds the custom shape, and `fitSize()` keeps it within what browsers can encode.
+
+Each page is printed on new canvases. Browsers smooth dots and type slightly differently on a canvas that has been used before, which would make the same page print two ways.
+
 ## The word lock
 
 `optical()` rasterises the word once per typeface and scans its true inked edges. `fitHero()` scales it to a common width and puts the inked centre on the anchor, with letter positions kept to fractions of a pixel. The page is then laid out around it. Warps and perspective are zero inside the word's band.

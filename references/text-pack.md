@@ -39,7 +39,8 @@ Use these in a pack's `settings`, or with `render.py --set`.
 | `title` | End on a clean title card | true |
 | `titleFont` | `anton`, `league`, `archblk`, `worksans`, `intert`, `playfair`, `dmserif`, `alfa`, `krona`, `abril`, `playi`, `cormo`, `fell`, `zilla` | `anton` |
 | `reduced` | Slower, more even brightness | false |
-| `aspect` | `9:16`, `16:9`, `4:5`, `1:1` | `9:16` |
+| `aspect` | `9:16`, `16:9`, `4:5`, `1:1`, `custom` | `9:16` |
+| `size` | Pixels for `custom`, such as `{"w": 3350, "h": 1080}`. Even, 240 to 8000, up to 10 to 1 | 3350 by 1080 |
 | `context`, `excludes` | What the word means, and what to keep out | |
 | `reading` | Force a meaning: `faith`, `farming`, `business`, `personal`, `sport`, `arts`, `civic`, `general` | worked out |
 | `useAs` | `auto`, `thing` (harvest), `statement` (He is risen) | `auto` |
