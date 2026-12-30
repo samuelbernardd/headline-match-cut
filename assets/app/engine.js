@@ -5,12 +5,10 @@
    seeded, so preview and export are the same picture.
    ===================================================================== */
 const Engine = (() => {
-const ASPECTS = {'9:16':{w:1080,h:1920,name:'9x16'}, '16:9':{w:1920,h:1080,name:'16x9'}, '4:5':{w:1080,h:1350,name:'4x5'}};
+const ASPECTS = {'9:16':{w:1080,h:1920,name:'9x16'}, '16:9':{w:1920,h:1080,name:'16x9'}, '4:5':{w:1080,h:1350,name:'4x5'}, '1:1':{w:1080,h:1080,name:'1x1'}};
 
 /* ---------- seeded randomness ---------- */
-const hash = (...a) => { let h = 2166136261; for (const c of a.join('|')) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h ^= h >>> 15; h = Math.imul(h, 2246822519); h ^= h >>> 13; return h >>> 0; };
-const rng = seed => { let a = seed >>> 0; const f = () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-  f.r = (lo, hi) => lo + (hi - lo) * f(); f.i = n => Math.floor(f() * n); f.pick = l => l[Math.floor(f() * l.length)]; return f; };
+const {hash, rng} = Rand;
 const shuffle = (list, r) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = r.i(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
@@ -28,9 +26,10 @@ const FONTS = {
   alfa:{g:'slab',n:'Alfa Slab One'}, zilla:{g:'slab',n:'Zilla Slab'},
   caveat:{g:'hand',n:'Caveat',script:1}, grace:{g:'hand',n:'Covered By Your Grace'}, nothing:{g:'hand',n:'Nothing You Could Do',script:1},
   fell:{g:'letterpress',n:'IM Fell English'}, fellsc:{g:'letterpress',n:'IM Fell Great Primer'}, bevan:{g:'letterpress',n:'Bevan'},
-  intert:{g:'sans',n:'Inter Tight'}, schib:{g:'sans',n:'Schibsted Grotesk'}
+  intert:{g:'sans',n:'Inter Tight'}, schib:{g:'sans',n:'Schibsted Grotesk'},
+  abril:{g:'news',n:'Abril Fatface'}, krona:{g:'extended',n:'Krona One'}, instri:{g:'italic',n:'Instrument Serif Italic',script:1}, playi:{g:'italic',n:'Playfair Display Italic',script:1}, cormo:{g:'light',n:'Cormorant Light'}, newsl:{g:'light',n:'Newsreader Light'}
 };
-const GROUPS = {condensed:'Condensed sans', news:'Newspaper serif', editorial:'Editorial serif', grotesk:'Heavy grotesk', typewriter:'Typewriter', book:'Book', slab:'Slab serif', hand:'Handwritten', letterpress:'Letterpress', sans:'Contemporary sans'};
+const GROUPS = {condensed:'Condensed sans', news:'Newspaper serif', editorial:'Editorial serif', grotesk:'Heavy grotesk', typewriter:'Typewriter', book:'Book', slab:'Slab serif', hand:'Handwritten', letterpress:'Letterpress', sans:'Contemporary sans', extended:'Extended sans', italic:'Editorial italic', light:'Light serif'};
 const TEXTFONTS = ['oldstdr', 'crimson', 'courier', 'inter'];
 const fontCss = (k, size) => `${k === 'inter' ? '450 ' : k === 'interb' ? '600 ' : ''}${size}px "mc-${k === 'interb' ? 'inter' : k}", serif`;
 const setFont = (g, k, size) => { g.font = fontCss(k, size); g.textBaseline = 'alphabetic'; g.fontKerning = 'normal'; if ('textRendering' in g) g.textRendering = 'geometricPrecision'; };
@@ -113,11 +112,13 @@ const PAPERS = {
   white:{c:'#efede7',tex:.7,fib:.35,fox:.1,rough:.5,wear:.12}, coated:{c:'#f0eee9',tex:.35,fib:.1,fox:0,rough:.3,wear:.04},
   ivory:{c:'#ece5d5',tex:.8,fib:.5,fox:.3,rough:.7,wear:.2}, news:{c:'#dedacd',tex:1.15,fib:1,fox:.45,rough:1.05,wear:.42},
   aged:{c:'#dfd2b4',tex:1.2,fib:.9,fox:1,rough:1.2,wear:.5}, grey:{c:'#d6d4cd',tex:1,fib:.9,fox:.3,rough:1,wear:.4},
+  screen:{c:'#f1f1ef',tex:.06,fib:0,fox:0,rough:.1,wear:0}, gloss:{c:'#f3f1ec',tex:.22,fib:0,fox:0,rough:.2,wear:.02,gloss:1}, scan:{c:'#e2ded2',tex:.8,fib:.4,fox:.35,rough:.9,wear:.35},
   recycled:{c:'#d3cab8',tex:1.5,fib:2.2,fox:.5,rough:1.1,wear:.4}, press:{c:'#e8dec8',tex:1.1,fib:.9,fox:.55,rough:1.5,wear:.7}, copy:{c:'#e9e8e4',tex:.5,fib:.1,fox:0,rough:1.2,wear:.3}
 };
 const PALETTES = {
   archive:{n:'Archive', ink:'#1c1a18'}, ivory:{n:'Ivory', ink:'#1d1b19', all:'#ebe3d1', mix:.7}, cream:{n:'Aged cream', ink:'#231d17', all:'#dfd0ae', mix:.75},
-  grey:{n:'Muted grey', ink:'#1a1b1c', all:'#d8d7d3', mix:.85}, bw:{n:'Black and white', ink:'#0c0c0c', all:'#eeeeee', mix:.6, bw:1}
+  grey:{n:'Muted grey', ink:'#1a1b1c', all:'#d8d7d3', mix:.85}, bw:{n:'Black and white', ink:'#0c0c0c', all:'#eeeeee', mix:.6, bw:1},
+  rose:{n:'Rose newsprint', ink:'#231815', all:'#ecd2bf', mix:.8}, sky:{n:'Cool blue', ink:'#141c2b', all:'#d3dde4', mix:.8}, sage:{n:'Sage', ink:'#17211a', all:'#d6dccb', mix:.8}, kraft:{n:'Kraft', ink:'#20160d', all:'#d2b98f', mix:.72}, navy:{n:'Navy ink', ink:'#16224a', all:'#ebe6d9', mix:.6}, oxblood:{n:'Oxblood ink', ink:'#4a1414', all:'#ecdfcb', mix:.6}
 };
 
 /* ---------- the twenty-two publications ---------- */
@@ -144,14 +145,28 @@ const TPL = {
   hicopy:{n:'High contrast photocopy', f:['archblk','anton','worksans','elite'], p:'copy', L:'macro', cs:'US', copy:1, src:'p'},
   letterpress:{n:'Vintage letterpress broadside', f:['fellsc','bevan','fell','alfa'], p:'press', L:'poster', cs:'U'},
   swiss:{n:'Modern Swiss layout', f:['archblk','intert','worksans','schib'], p:'coated', L:'swiss', cs:'TSU', bodyf:'inter'},
+  tabloid:{n:'Tabloid front page', f:['anton','league','archblk','krona','worksans'], p:'news', L:'tabloid', cs:'U', bodyf:'oldstdr'},
+  digital:{n:'Digital article', f:['intert','schib','newsl','dmserif','archblk'], p:'screen', L:'digital', cs:'TS', bodyf:'inter'},
+  academic:{n:'Printed journal article', f:['basker','garamond','newsl','cormo'], p:'white', L:'academic', cs:'TS', bodyf:'crimson'},
+  pullquote:{n:'Magazine pull quote', f:['instri','playi','cormo','abril','bodoni'], p:'coated', L:'quote', cs:'S', src:'p', bodyf:'crimson'},
+  spread:{n:'Glossy magazine spread', f:['abril','cormo','playi','krona','bodoni','instri'], p:'gloss', L:'spread', cs:'TSU', bodyf:'crimson'},
+  sidebar:{n:'Interior page with side column', f:['newsl','abril','caslon','schib','league'], p:'news', L:'sidebar', cs:'TS', bodyf:'oldstdr'},
+  image:{n:'Imported article', f:['oldstd'], p:'scan', L:'image', cs:'A', hidden:1},
   title:{n:'Final title card', f:['anton'], p:'ivory', L:'title', cs:'U', hidden:1}
 };
+
+/* publication families the user can switch on and off */
+const STYLES = {broadsheet:['Broadsheet', 'broadsheet sidebar'], tabloid:['Tabloid', 'tabloid'], vintage:['Vintage and archive', 'vintagenews archive letterpress eventposter'], magazine:['Magazine', 'magazine spread pullquote stories'], digital:['Digital article', 'digital'], clipping:['Clippings and photocopies', 'clipping photocopy hicopy recycled'], books:['Books and journals', 'bookpage studyjournal essays literary academic'], letters:['Letters and documents', 'letter transcript folded journal'], design:['Posters and Swiss', 'minimal swiss newsletter']};
+for (const k in STYLES) STYLES[k][1] = STYLES[k][1].split(' ');
+/* papers each kind of page could believably be printed on */
+const STOCK = {news:['news','aged','grey','white','ivory'], tabloid:['news','grey','white'], mag:['coated','ivory','white','gloss'], spread:['gloss','coated'], quote:['coated','ivory','gloss'], swiss:['coated','white','grey'], digital:['screen'], poster:['press','recycled','ivory','aged'], transcript:['white','grey','ivory','scan'], study:['ivory','white','aged'], academic:['white','ivory','scan'], minimal:['white','coated','ivory','grey'], macro:['ivory','white','aged','scan'], journal:['ivory','white','recycled'], sidebar:['news','white','grey','ivory']};
 
 /* ---------- text helpers ---------- */
 /* the word in play, and the text library that goes with it */
 let WORD = {id: ''};
-function use(cfg) { const id = cfg.word + '|' + cfg.caps; if (WORD.id === id && WORD.pack === PACKS.pack) return; const f = Library.forms(cfg.word, cfg.caps); WORD = {id, pack: PACKS.pack, f, re: Library.matcher(cfg.word)}; CONTENT = Library.select(cfg.word, f); }
-const split = t => { const m = WORD.re.exec(t); return m ? {pre: m[1].trim(), punct: m[3], post: m[4].trim()} : null; };
+const meaning = cfg => Meaning.analyse({word: cfg.word, context: cfg.context, excluded: cfg.excludes, reading: cfg.reading, use: cfg.useAs});
+function use(cfg) { const id = [cfg.word, cfg.caps, cfg.context, cfg.excludes, cfg.reading, cfg.useAs].join('|'); if (WORD.id === id && WORD.pack === PACKS.pack) return; const m = meaning(cfg), f = Library.forms(cfg.word, cfg.caps, m.clause); WORD = {id, pack: PACKS.pack, f, m, re: Library.matcher(cfg.word)}; CONTENT = Library.select(cfg.word, f, Writer.support(m)); }
+const split = t => { const m = WORD.re.exec(t); return m ? {pre: m[1].trim(), hit: m[2], punct: m[3], post: m[4].trim()} : null; };
 const sentenceCase = t => { const keep = new Set(CONTENT.proper.flatMap(p => p.split(' '))); return t.split(' ').map((w, i) => i === 0 || /^I\b/.test(w) || /\d|\p{Lu}\p{Lu}/u.test(w) || keep.has(w.replace(/[^\p{L}\p{N}]+$/u, '').replace(/[’']s$/, '')) || /[.?!]$/.test(t.split(' ')[i - 1]) ? w : w.toLowerCase()).join(' '); };
 
 function wrap(words, k, size, maxW) { const L = []; let cur = ''; for (const w of words) { const n = cur ? cur + ' ' + w : w; if (cur && width(k, size, n) > maxW) { L.push(cur); cur = w; } else cur = n; } if (cur) L.push(cur); return L; }
@@ -183,19 +198,22 @@ function makePage(card, asp, cfg, ink, pap) {
   const used = {head: '', small: new Set(), body: []};
   const say = t => cfg.edits[t] ?? t, R = tag => rng(hash(card.seed, tag));
   const cx = W * (.5 + cfg.heroX / 100), cy = H * (.5 + cfg.heroY / 100);
+  const real = card.real, P0 = PAPERS[card.paper || T.p] || PAPERS[T.p], age = P0 === PAPERS.screen ? 0 : (cfg.age - 50) / 50;
   let text = say(card.text); const cs = cfg.upper ? 'U' : card.cs; let sp = split(text);
   if (!sp) { text = card.text; sp = split(text) || {pre: '', punct: '', post: ''}; }
   if (card.src === 'h' && cs === 'S') sp = split(sentenceCase(text)) || sp;
   if (cs === 'U') { sp.pre = sp.pre.toUpperCase(); sp.post = sp.post.toUpperCase(); }
-  const F = WORD.f, word = cs === 'U' ? F.U : cs === 'T' ? F.T : !sp.pre || /[.?!][”’"]?$/.test(sp.pre) ? F.I : F.S;
+  const F = WORD.f, word = cs === 'U' ? F.U : cs === 'T' ? F.T : cs === 'A' ? sp.hit || F.T : !sp.pre || /[.?!][”’"]?$/.test(sp.pre) ? F.I : F.S;
   used.head = [sp.pre, word + sp.punct, sp.post].filter(Boolean).join(' ');
   /* a drifting position must never push the word out of frame */
   const maxFrac = Math.min(1 - Math.abs(cfg.heroX) / 50 - .03, .94), frac = widthFor(card.font, word, W, H, Math.min(cfg.heroSize / 100, maxFrac));
   const hero = fitHero(card.font, word, W, clamp(cx, W * frac / 2 + W * .015, W - W * frac / 2 - W * .015), cy, frac);
-  const wide = W > H, bodyS = wide ? 23 : asp === '9:16' ? 25 : 23, M = W * (wide ? .05 : .065);
+  /* optional: every word sits on the same baseline instead of the same optical centre */
+  if (cfg.anchor === 'baseline' && T.L !== 'image') { const d = hero.cy + W * widthFor(cfg.titleFont, F.U, W, H, Math.min(cfg.heroSize / 100, maxFrac)) * shape(F.U).mid / 2 - hero.base; hero.base += d; hero.y += d; }
+  const wide = W > H, bodyS = (wide ? 23 : asp === '9:16' ? 25 : 23) * (card.bs || 1), M = W * (wide ? .05 : .065);
   const inkC = pal.ink, soft = '#3a3633', red = cfg.accent, r = R('layout');
   const box = {l: M, r: W - M, t: M * .9, b: H - M * .9};
-  let bi = 0; const para = () => { const t = say(CONTENT.body[card.body[bi++ % card.body.length]]); if (!used.body.includes(t)) used.body.push(t); return t; };
+  let bi = 0; const para = () => { const t = say(CONTENT.body[card.body[bi++ % card.body.length]] || CONTENT.body[0]); if (!real && !used.body.includes(t)) used.body.push(t); return t; };
   const small = t => { t = say(t); used.small.add(t); return t; };
   const g = ink;
   const txt = (str, x, y, k, size, o = {}) => { g.save(); setFont(g, k, size); g.fillStyle = o.c || inkC; g.globalAlpha = o.a ?? 1; let tw = width(k, size, str) + (o.tr || 0) * size * (str.length - 1); let X = o.al === 'c' ? x - tw / 2 : o.al === 'r' ? x - tw : x; if (o.max && tw > o.max) { const q = o.max / tw; g.translate(o.al === 'c' ? x - o.max / 2 : o.al === 'r' ? x - o.max : x, y); g.scale(q, q); X = 0; y = 0; } if (o.tr) for (const ch of str) { g.fillText(ch, X, y); X += width(k, size, ch) + o.tr * size; } else g.fillText(str, X, y); g.restore(); return tw; };
@@ -203,7 +221,10 @@ function makePage(card, asp, cfg, ink, pap) {
   const vrule = (x, y0, y1, w = 1.2) => { g.fillStyle = inkC; g.globalAlpha = .7; g.fillRect(x - w / 2, y0, w, y1 - y0); g.globalAlpha = 1; };
 
   /* columns of justified text; "up" ends exactly on a paragraph, "down" bleeds out of frame like a photographed page */
+  function greek(x, y, w, size, q) { /* print too small and soft to read: letter shapes only, no words */
+    const n = q.length, step = w / n, a = g.globalAlpha; g.globalAlpha = a * .62; for (let i = 0; i < n; i++) { const c = q[i], up = /[bdfhklt0-9A-Z‘’“”']/.test(c) ? .7 : .46, dn = /[gjpqy,]/.test(c) ? .16 : 0, thin = /[il.,;:'’‘!1fjt]/.test(c); if (/[.,]/.test(c)) { g.fillRect(x + i * step, y - size * .1, size * .1, size * .12); continue; } const lw = step * (thin ? .34 : .4); g.fillRect(x + i * step + step * .08, y - size * up, lw, size * (up + dn)); if (!thin) { g.fillRect(x + i * step + step * .56, y - size * .46, step * .3, size * .46); g.globalAlpha = a * .34; g.fillRect(x + i * step + step * .1, y - size * (i % 3 ? .46 : .26), step * .75, size * .13); g.globalAlpha = a * .62; } } g.globalAlpha = a; }
   function columns(o) {
+    if (real) o = {...o, drop: false};
     const {x, w, top, bot, k = T.bodyf || 'crimson', size = bodyS, cols, gap = size * 1.3, up, skip = {}, rules = true, justify = true, drop} = o, lead = size * (o.lead || 1.24), cw = (w - gap * (cols - 1)) / cols;
     if (bot - top < lead * 2) return;
     const per = Array.from({length: cols}, (_, c) => Math.max(0, Math.floor((bot - top - (skip[c] || 0)) / lead))), need = per.reduce((a, b) => a + b, 0), lines = [];
@@ -215,7 +236,7 @@ function makePage(card, asp, cfg, ink, pap) {
     if (drop && !up && Ls[0]) { const ch = Ls[0].ws[0][0]; Ls[0] = {...Ls[0], ws: [Ls[0].ws[0].slice(1), ...Ls[0].ws.slice(1)].filter(Boolean)}; txt(ch, x, top + (skip[0] || 0) + lead * 2.78, card.font === 'nothing' ? 'garamond' : card.font, size * 3.9, {max: size * 2.7}); }
     setFont(g, k, size); g.fillStyle = inkC; g.globalAlpha = .94;
     for (let c = 0; c < cols; c++) { const X = x + c * (cw + gap); let y = top + (skip[c] || 0) + size * .85;
-      for (let i = 0; i < per[c] && n < Ls.length; i++, n++, y += lead) { const L = Ls[n], sw = width(k, size, ' '), tw = L.ws.reduce((a, b) => a + width(k, size, b), 0), room = cw - L.ind - L.x - tw, gaps = L.ws.length - 1; let s = L.last || !justify || !gaps ? sw : room / gaps; if (s > sw * 4) s = sw; let px = X + L.ind + L.x; for (const q of L.ws) { g.fillText(q, px, y); px += width(k, size, q) + s; } }
+      for (let i = 0; i < per[c] && n < Ls.length; i++, n++, y += lead) { const L = Ls[n], sw = width(k, size, ' '), tw = L.ws.reduce((a, b) => a + width(k, size, b), 0), room = cw - L.ind - L.x - tw, gaps = L.ws.length - 1; let s = L.last || !justify || !gaps ? sw : room / gaps; if (s > sw * 4) s = sw; let px = X + L.ind + L.x; for (const q of L.ws) { const ww = width(k, size, q); if (real) greek(px, y, ww, size, q); else g.fillText(q, px, y); px += ww + s; } }
       if (rules && c) { vrule(X - gap / 2, top + Math.min(skip[c] || 0, skip[c - 1] || 0), bot); setFont(g, k, size); g.fillStyle = inkC; g.globalAlpha = .94; } }
     g.globalAlpha = 1;
   }
@@ -224,7 +245,7 @@ function makePage(card, asp, cfg, ink, pap) {
     g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.fillStyle = inkC; g.beginPath();
     for (let v = -ext; v < ext; v += pitch) for (let u = -ext; u < ext; u += pitch) { const px = w / 2 + u * ca - v * sa, py = h / 2 + u * sa + v * ca; if (px < -pitch || py < -pitch || px > w + pitch || py > h + pitch) continue; const i = (clamp(py / q | 0, 0, sc.height - 1) * sc.width + clamp(px / q | 0, 0, sc.width - 1)) * 4, dark = 1 - d[i] / 255, rad = pitch * .74 * Math.sqrt(dark * .92 + .03); g.moveTo(x + px + rad, y + py); g.arc(x + px, y + py, rad, 0, 6.2832); }
     g.fill(); g.restore(); g.strokeStyle = inkC; g.lineWidth = 1.4; g.strokeRect(x, y, w, h);
-    if (cap) { const s = bodyS * .78, L = wrap(small(cap).split(' '), 'inter', s, w); L.slice(0, 3).forEach((t, i) => txt(t, x, y + h + s * (1.35 + i * 1.25), 'inter', s, {c: soft})); return h + s * (1.1 + Math.min(3, L.length) * 1.25) + 10; }
+    if (cap && !real) { const s = bodyS * .78, L = wrap(small(cap).split(' '), 'inter', s, w); L.slice(0, 3).forEach((t, i) => txt(t, x, y + h + s * (1.35 + i * 1.25), 'inter', s, {c: soft})); return h + s * (1.1 + Math.min(3, L.length) * 1.25) + 10; }
     return h + 14;
   }
 
@@ -248,13 +269,13 @@ function makePage(card, asp, cfg, ink, pap) {
     if (sp.punct && !o.justify) txt(sp.punct, hero.x + hero.w + hero.size * .04, hero.base, k, hero.size);
     return {top, bottom};
   }
-  const deck = (y, o = {}) => { const s = o.s || (wide ? 34 : 38), k = o.k || T.bodyf || 'crimson', L = balance(small(card.deck).split(' '), k, s, o.w || Math.min(box.r - box.l, W * .8)); L.forEach((t, i) => txt(t, o.al === 'l' ? o.x ?? box.l : hero.cx, y + s * (.9 + i * 1.18), k, s, {al: o.al === 'l' ? 'l' : 'c', c: soft})); return y + s * (L.length * 1.18 + .25); };
+  const deck = (y, o = {}) => { if (!card.deck) return y; const s = o.s || (wide ? 34 : 38), k = o.k || T.bodyf || 'crimson', L = balance(small(card.deck).split(' '), k, s, o.w || Math.min(box.r - box.l, W * .8)); L.forEach((t, i) => txt(t, o.al === 'l' ? o.x ?? box.l : hero.cx, y + s * (.9 + i * 1.18), k, s, {al: o.al === 'l' ? 'l' : 'c', c: soft})); return y + s * (L.length * 1.18 + .25); };
   const kicker = (y, o = {}) => { const s = o.s || 24, t = small(o.t || card.kicker); txt(t, o.al === 'l' ? o.x ?? box.l : o.al === 'r' ? box.r : hero.cx, y, o.k || 'interb', s, {al: o.al || 'c', c: o.c || inkC}); };
-  const folio = (y, t2) => { const s = 19; txt(small(card.folio), box.l, y, 'inter', s, {c: soft}); if (W - 2 * M > 700) txt(small(t2 || card.mast), box.r, y, 'interb', s, {al: 'r', c: soft}); };
+  const folio = (y, t2) => { const s = 19; txt(small(card.folio), box.l, y, 'inter', s, {c: soft}); if (W - 2 * M > 700) txt(small(real ? card.mast : t2 || card.mast), box.r, y, 'interb', s, {al: 'r', c: soft}); };
   function masthead(y) { const k = R('mast').pick(['oldstd', 'playfair', 'fell', 'caslon']), t = small(card.mast), s = Math.min(wide ? 92 : 118, (box.r - box.l) * .86 / width(k, 1, t)); rule(box.l, box.r, y, 5); const base = y + s * .98; txt(t, W / 2, base, k, s, {al: 'c'}); const y2 = base + s * .34; rule(box.l, box.r, y2, 1.5); txt(small(card.folio), box.l, y2 + 27, 'oldstdr', 21); txt(small(card.kicker), box.r, y2 + 27, 'oldstdr', 21, {al: 'r'}); rule(box.l, box.r, y2 + 40, 3); return y2 + 58; }
 
   /* ---- sheets, torn edges, desk ---- */
-  const base = hex((PAPERS[T.p]).c), mixTo = pal.all ? hex(pal.all) : base, col = base.map((v, i) => Math.round(lerp(v, mixTo[i], pal.mix || 0))), rgb = (c, m = 1) => `rgb(${c.map(v => clamp(Math.round(v * m), 0, 255)).join()})`;
+  const base = hex(P0.c), mixTo = pal.all ? hex(pal.all) : base, aim = hex(age > 0 ? '#d9c391' : '#f6f5f2'), col = base.map((v, i) => Math.round(clamp(lerp(lerp(v, mixTo[i], (P0 === PAPERS.screen ? .25 : 1) * (pal.mix || 0)), aim[i], Math.abs(age) * .55) * (1 + (card.tone || 0) * [.03, .032, .045][i]), 0, 255))), rgb = (c, m = 1) => `rgb(${c.map(v => clamp(Math.round(v * m), 0, 255)).join()})`;
   pap.fillStyle = rgb(col); pap.fillRect(0, 0, W, H);
   const jag = (x0, y0, x1, y1, amp, rr) => { const L = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(L / 9), nx = (y1 - y0) / L, ny = -(x1 - x0) / L, P = []; let v = 0, w = 0; for (let i = 0; i < n; i++) { v = v * .86 + rr.r(-1, 1) * amp * .5; w = Math.sin(i * .09 + rr.a) * amp * .8; const o = v + w + rr.r(-1, 1) * amp * .16; P.push([lerp(x0, x1, i / n) + nx * o, lerp(y0, y1, i / n) + ny * o]); } return P; };
   const poly = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); };
@@ -271,15 +292,17 @@ function makePage(card, asp, cfg, ink, pap) {
   const isClipped = !!clipPoly, roomTop = () => hero.y - box.t, bleedB = isClipped ? box.b : H + 30, bleedT = isClipped ? box.t : -10;
 
   /* ---- layouts ---- */
+  /* an authentic sentence, enlarged: only the publisher's own words around it */
+  function clip() { const hd = headline({k: wide ? .5 : .62, al: card.v > .5 ? 'c' : 'l', above: roomTop() * .8, below: (box.b - hero.y - hero.h) * .72, maxW: card.v > .5 ? box.r - box.l : box.r - hero.x}); if (hd.top - box.t > 110) columns({x: box.l, w: box.r - box.l, top: bleedT, bot: hd.top - 70, cols: wide ? 3 : 2, up: true, size: bodyS * 1.3, rules: false}); txt(small(card.mast), hero.x, hd.bottom + 58, 'interb', 25, {c: red}); txt(small(card.folio), hero.x + hero.w, hd.bottom + 58, 'inter', 22, {al: 'r', c: soft}); columns({x: box.l, w: box.r - box.l, top: hd.bottom + 92, bot: bleedB, cols: wide ? 3 : 2, size: bodyS * 1.3, rules: false}); }
   const LAY = {
     news() {
-      const macro = card.v < .3 && !T.torn, bl = macro ? W * .09 : 0, k = wide ? (roomTop() > 300 ? .5 : .44) : card.v > .6 ? 1 : .66;
+      const cv = card.cv || 0, macro = card.v < .3 && !T.torn, bl = macro ? W * .09 : 0, k = wide ? (roomTop() > 300 ? .5 : .44) : card.v > .6 ? 1 : .66;
       const hd = headline({k, above: roomTop() * (wide ? .72 : .55), below: (box.b - hero.y - hero.h) * (wide ? .55 : .42), maxW: box.r - box.l, al: card.v > .75 && !wide ? 'l' : 'c'});
       let y = hd.top - 34; const x = box.l - bl, w = box.r - box.l + bl * 2;
       if (y - box.t > 70) { kicker(y - 4, {k: 'oldstd', s: 30}); y -= 46; rule(x, x + w, y, 4); rule(x, x + w, y - 8, 1.4); y -= 26;
-        let t = bleedT; if (!macro && y - box.t > 300) t = masthead(box.t + 4); if (y - t > 80) columns({x, w, top: t, bot: y, cols: wide ? 6 : 4, up: true}); }
+        let t = bleedT; if (!macro && y - box.t > 300) t = masthead(box.t + 4); if (y - t > 80) columns({x, w, top: t, bot: y, cols: (wide ? 6 : 4) + cv, up: true}); }
       y = hd.bottom + 34; const free = box.b - y; if (free > 150) { y = deck(y, {s: wide ? 32 : 38}) + 14; } rule(x, x + w, y, 1.6); y += 22;
-      const cols = wide ? 6 : 4, gap = bodyS * 1.3, cw = (w - gap * (cols - 1)) / cols, skip = {}; if (bleedB - y > (wide ? 200 : 330) && card.pic) { const span = 2, at = card.v > .5 ? cols - 2 : wide ? 2 : 0, ph = Math.min((bleedB - y) * .56, cw * 2 * .72), hh = picture(x + at * (cw + gap), y, cw * span + gap, ph, card.scene, card.cap); for (let i = 0; i < span; i++) skip[at + i] = hh; }
+      const cols = (wide ? 6 : 4) + cv, gap = bodyS * 1.3, cw = (w - gap * (cols - 1)) / cols, skip = {}; if (bleedB - y > (wide ? 200 : 330) && card.pic) { const span = 2, at = card.v > .5 ? cols - 2 : wide ? 2 : 0, ph = Math.min((bleedB - y) * .56, cw * 2 * .72), hh = picture(x + at * (cw + gap), y, cw * span + gap, ph, card.scene, card.cap); for (let i = 0; i < span; i++) skip[at + i] = hh; }
       columns({x, w, top: y, bot: bleedB, cols, skip});
     },
     mag() {
@@ -323,7 +346,8 @@ function makePage(card, asp, cfg, ink, pap) {
       txt(small(card.mast), hero.x, y0, 'interb', s); txt(small(card.kicker), hero.x + hero.w, y0, 'inter', s, {al: 'r'}); txt(small(card.folio), hero.x, y1, 'inter', s, {max: hero.w * .72}); g.fillStyle = red; g.beginPath(); g.arc(hero.x + hero.w - 13, y1 - 9, 13, 0, 7); g.fill();
       if (!wide) { const z = 34, L = balance(small(card.deck).split(' '), 'inter', z, hero.w * .7); L.forEach((t, i) => txt(t, hero.x, y1 - 90 - (L.length - 1 - i) * z * 1.3, 'inter', z)); }
     },
-    macro(o = {}) { /* the lens is close enough to read a single sentence, set in type the size of the word itself */
+    macro(o = {}) {
+      if (real) return clip(); /* the lens is close enough to read a single sentence, set in type the size of the word itself */
       const k = card.font, s = hero.size, sw = width(k, s, ' ') * hero.sx, lead = s * (o.lead || (FONTS[k].mono ? 1.42 : 1.2)), W1 = t => width(k, s, t) * hero.sx, tr = t => cs === 'U' ? t.toUpperCase() : t;
       const more = n => Array.from({length: n}, () => tr(para()).split(' ')).flat(), fill = s < W * .085 ? 3 : 1, before = [...more(fill), ...sp.pre.split(' ').filter(Boolean)], after = [...sp.post.split(' ').filter(Boolean), ...more(fill + 1)];
       const draw = (words, x, y) => { g.save(); g.translate(x, y); g.scale(hero.sx, 1); setFont(g, k, s); g.fillStyle = inkC; g.fillText(words.join(' '), 0, 0); g.restore(); };
@@ -342,13 +366,43 @@ function makePage(card, asp, cfg, ink, pap) {
       wA.forEach((t, i) => wr(t, h0 - up - (wA.length - 1 - i))); if (sp.punct) txt(sp.punct, hero.x + hero.w + 10, hero.base, k, hero.size * .8); post.forEach((t, i) => wr(t, h0 + dn + i));
       let row = h0 + dn + post.length + 1; const more = balance(para().split(' '), k, s0 * .92, W * .82); for (const t of more) { if (rowY(row) > H + lead) break; wr(t, row++); } row = h0 - up - wA.length - 1; if (rowY(row) > 0) { const e = balance(para().split(' '), k, s0 * .92, W * .82); for (const t of e.reverse()) { if (rowY(row) < -20) break; wr(t, row--); } }
     },
-    title() {}
+    title() {},
+    tabloid() {
+      const top = isClipped ? box.t : 0, bh = wide ? 92 : 128, red2 = card.v > .35 ? red : inkC; g.fillStyle = red2; g.fillRect(0, top, W, bh); txt(small(card.mast), box.l, top + bh * .7, 'anton', bh * .58, {c: '#f6f1e4', max: W * .62}); txt(small(card.folio), box.r, top + bh * .62, 'interb', wide ? 22 : 24, {c: '#f6f1e4', al: 'r', max: W * .3}); box.t = top + bh + 22;
+      const hd = headline({justify: 1, k: wide ? .8 : 1, above: roomTop() * (wide ? .78 : .6), below: (box.b - hero.y - hero.h) * (wide ? .5 : .36)}); const a = hd.top - 30 - box.t; if (a > 170) { if (card.pic || a < 300) picture(box.l, box.t, box.r - box.l, a - 12); else { kicker(box.t + 34, {s: 38, c: red, k: 'anton'}); columns({x: box.l, w: box.r - box.l, top: box.t + 62, bot: hd.top - 34, cols: wide ? 6 : 3, up: true}); } }
+      let y = hd.bottom + 30; if (box.b - y > 70) { rule(box.l, box.r, y, 7); y += 24; if (card.deck && box.b - y > 130) { const s = wide ? 32 : 40, L = balance(small(card.deck).split(' '), 'interb', s, box.r - box.l); L.slice(0, 3).forEach((t, i) => txt(t, box.l, y + s * (.95 + i * 1.2), 'interb', s)); y += s * (Math.min(3, L.length) * 1.2 + .5); } columns({x: box.l, w: box.r - box.l, top: y, bot: bleedB, cols: wide ? 5 : 3}); }
+    },
+    digital() {
+      const x = wide ? hero.x : box.l, w = wide ? hero.w : box.r - box.l, top = isClipped ? box.t : 0, nav = wide ? 74 : 104; txt(small(card.mast), x, top + nav * .66, card.v > .5 ? 'interb' : 'dmserif', wide ? 32 : 38, {max: w * .6}); g.fillStyle = '#c9c8c4'; for (let i = 0; i < 3; i++) g.fillRect(x + w - 44, top + nav * .4 + i * 11, 44, 4); rule(0, W, top + nav, 1.6, '#cfcec9'); box.t = top + nav + 34;
+      const hd = headline({k: wide ? .46 : .8, al: 'l', above: roomTop() * (wide ? .72 : .5), below: (box.b - hero.y - hero.h) * (wide ? .5 : .36), maxW: box.r - hero.x, gap: .8}), a = hd.top - box.t; let ky = hd.top - 44; if (a > 70) { const t = small(card.kicker), s = wide ? 21 : 25, tw = width('interb', s, t); g.fillStyle = red; g.beginPath(); g.roundRect(hero.x, ky - s * 1.15, tw + s * 1.4, s * 1.75, s * .9); g.fill(); txt(t, hero.x + s * .7, ky, 'interb', s, {c: '#fbfaf7'}); ky -= s * 2.6; } if (ky - box.t > 190) picture(card.v > .4 ? -10 : x, box.t - 8, card.v > .4 ? W + 20 : w, ky - box.t, card.scene);
+      let y = hd.bottom + 36; if (box.b - y > 90) { y = deck(y, {al: 'l', x: hero.x, k: 'inter', s: wide ? 29 : 35, w: hero.w}) + 22; g.fillStyle = '#bdbcb7'; g.beginPath(); g.arc(hero.x + 22, y + 22, 22, 0, 7); g.fill(); txt(small(card.folio), hero.x + 60, y + 30, 'inter', wide ? 20 : 23, {c: soft}); y += 74; if (!wide && card.pic && box.b - y > 420 && a < 330) y += picture(x, y, w, w * .52, card.scene) + 18; columns({x: hero.x, w: Math.min(hero.w, box.r - hero.x), top: y, bot: bleedB, cols: wide ? 2 : 1, rules: false, justify: false, size: bodyS * 1.14, lead: 1.55, gap: 60}); }
+    },
+    academic() {
+      const s = 20; txt(small(card.mast), box.l, box.t + 12, 'crimson', s * 1.15); txt(small(card.folio), box.r, box.t + 12, 'crimson', s * 1.15, {al: 'r'}); rule(box.l, box.r, box.t + 28, 1.4); const hd = headline({k: wide ? .4 : .5, above: roomTop() * .62, below: (box.b - hero.y - hero.h) * .4}); if (hd.top - box.t > 170) columns({x: box.l, w: box.r - box.l, top: box.t + 52, bot: hd.top - 46, cols: wide ? 3 : 2, up: true, rules: false, gap: 44});
+      let y = hd.bottom + 38; if (card.deck && box.b - y > 170) { const q = wide ? .7 : .8, w = (box.r - box.l) * q, x = W / 2 - w / 2, z = wide ? 26 : 30, L = wrap(small(card.deck).split(' '), 'crimson', z, w - 50); rule(x, x + w, y, 1.4); L.forEach((t, i) => txt(t, W / 2, y + 16 + z * (1 + i * 1.25), 'crimson', z, {al: 'c', c: soft})); y += z * (L.length * 1.25 + .7) + 24; rule(x, x + w, y, 1.4); y += 30; } columns({x: box.l, w: box.r - box.l, top: y, bot: bleedB, cols: wide ? 3 : 2, rules: false, gap: 44});
+    },
+    quote() {
+      const hd = headline({k: wide ? .4 : .46, above: roomTop() * .72, below: (box.b - hero.y - hero.h) * .56, al: card.v > .45 ? 'c' : 'l', maxW: card.v > .45 ? box.r - box.l : box.r - hero.x}), a = hd.top - box.t, qx = card.v > .45 ? hero.cx : hero.x; if (a > 90) { const z = Math.min(a * 1.1, W * .26); txt('“', qx, hd.top + z * .28 - 20, 'abril', z, {c: red, al: card.v > .45 ? 'c' : 'l'}); } rule(qx - (card.v > .45 ? 70 : 0), qx + (card.v > .45 ? 70 : 140), hd.bottom + 44, 5, red);
+      const y = hd.bottom + 86; if (box.b - y > 130) { if (card.pic && !wide && box.b - y > 420) picture(-10, y + 20, W + 20, H - y, card.scene); else columns({x: box.l, w: box.r - box.l, top: y, bot: bleedB, cols: wide ? 4 : 2, rules: false, gap: 44, size: bodyS * 1.05, lead: 1.32}); }
+    },
+    spread() {
+      const below = card.v > .5, hd = headline({k: wide ? .42 : .7, al: card.v > .75 ? 'l' : 'c', above: roomTop() * (wide ? .7 : below ? .7 : .42), below: (box.b - hero.y - hero.h) * (wide ? .5 : below ? .3 : .42), maxW: card.v > .75 ? box.r - hero.x : box.r - box.l}); let y = hd.bottom + 34;
+      if (below) { y = deck(y, {s: wide ? 32 : 40, k: 'instri'}) + 24; if (box.b - y > 120) picture(-10, y, W + 20, H - y + 10, card.scene); if (hd.top - box.t > 60) { kicker(box.t + 20, {s: 25, c: red}); if (hd.top - box.t > 260) columns({x: box.l, w: box.r - box.l, top: box.t + 60, bot: hd.top - 44, cols: wide ? 4 : 2, rules: false, up: true, gap: 44}); } }
+      else { if (hd.top - box.t > 90) picture(-10, -10, W + 20, hd.top - 34, card.scene); y = deck(y, {s: wide ? 32 : 40, k: 'instri'}) + 26; columns({x: box.l, w: box.r - box.l, top: y, bot: bleedB, cols: wide ? 4 : 2, rules: false, drop: bleedB - y > 160, gap: 44, size: bodyS * 1.05, lead: 1.32}); }
+    },
+    sidebar() {
+      const right = card.v > .5, sw = (box.r - box.l) * (wide ? .2 : .27), sx = right ? box.r - sw : box.l, mx = right ? box.l : box.l + sw + 34, mw = box.r - box.l - sw - 34, hd = headline({k: wide ? .46 : .7, al: 'l', above: roomTop() * (wide ? .7 : .5), below: (box.b - hero.y - hero.h) * (wide ? .5 : .4), maxW: box.r - hero.x}); if (hd.top - box.t > 70) { rule(box.l, box.r, box.t, 4); folio(box.t + 32); if (hd.top - box.t > 220) { if (card.pic) picture(box.l, box.t + 54, box.r - box.l, hd.top - box.t - 96, card.scene); else columns({x: box.l, w: box.r - box.l, top: box.t + 56, bot: hd.top - 40, cols: wide ? 6 : 4, up: true}); } }
+      const y = hd.bottom + 38; if (box.b - y > 110) { rule(box.l, box.r, y - 6, 1.6); pap.fillStyle = 'rgba(40,34,24,.07)'; pap.fillRect(sx - 10, y + 8, sw + 20, H - y); txt(small(card.kicker), sx, y + 44, 'interb', 24, {c: red, max: sw}); if (card.deck) { const L = wrap(small(card.deck).split(' '), 'newsl', 30, sw); L.forEach((t, i) => txt(t, sx, y + 86 + i * 35, 'newsl', 30)); columns({x: sx, w: sw, top: y + 104 + L.length * 35, bot: bleedB, cols: 1, k: 'inter', size: bodyS * .82, justify: false, rules: false, lead: 1.4}); } columns({x: mx, w: mw, top: y + 14, bot: bleedB, cols: wide ? 4 : 2}); }
+    },
+    image() { /* a real article the user brought in: the printed word itself is scaled and moved onto the anchor */
+      const im = IMAGES.get(card.img), b = card.box; pap.fillStyle = '#b9b2a4'; pap.fillRect(0, 0, W, H); if (!im || !b) return; const z = Math.min(W * frac / b.w, H * .42 / b.h), x = hero.cx - (b.x + b.w / 2) * z, y = hero.cy - (b.y + b.h / 2) * z; pap.save(); pap.shadowColor = 'rgba(20,16,10,.5)'; pap.shadowBlur = 40 * (pap.K || 1); pap.imageSmoothingQuality = 'high'; pap.drawImage(im, x, y, im.naturalWidth * z, im.naturalHeight * z); pap.restore(); Object.assign(hero, {x: hero.cx - b.w * z / 2, y: hero.cy - b.h * z / 2, w: b.w * z, h: b.h * z, printed: true}); used.head = card.text;
+    }
   };
   LAY[T.L]();
 
   /* ---- the word itself, always printed last and always clear ---- */
-  if (card.misreg && !T.copy && T.L !== 'journal') { g.globalAlpha = .4; drawHero(g, hero, red, card.misreg * 3.2, card.misreg * 1.7); g.globalAlpha = 1; }
-  drawHero(g, hero, inkC);
+  if (card.misreg && !hero.printed && !T.copy && T.L !== 'journal') { g.globalAlpha = .4; drawHero(g, hero, red, card.misreg * 3.2, card.misreg * 1.7); g.globalAlpha = 1; }
+  if (!hero.printed) drawHero(g, hero, inkC);
   if (isClipped) ink.restore();
 
   /* ---- reader's marks ---- */
@@ -364,7 +418,7 @@ function makePage(card, asp, cfg, ink, pap) {
 /* =====================================================================
    PRINTING: ink + paper + light + lens
    ===================================================================== */
-const scratch = {};
+const scratch = {}, IMAGES = new Map();
 const getScratch = (id, w, h, read) => { let c = scratch[id]; if (!c || c.width !== w || c.height !== h) c = scratch[id] = mk(w, h, read); const g = c.g; g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; g.clearRect(0, 0, w, h); return c; };
 function blurred(src, rad, id) { /* repeated halving, identical in every browser (no canvas filter needed) */
   let w = src.width, h = src.height, cur = src, f = 1, i = 0; const to = Math.max(1, rad); while (f * 2 <= to + .01) { w = Math.max(1, Math.round(w / 2)); h = Math.max(1, Math.round(h / 2)); const c = getScratch(id + i++, w, h); c.g.imageSmoothingEnabled = true; c.g.drawImage(cur, 0, 0, w, h); cur = c; f *= 2; }
@@ -373,7 +427,7 @@ function blurred(src, rad, id) { /* repeated halving, identical in every browser
 function bake(card, asp, s, cfg) {
   const A = ASPECTS[asp], w = Math.round(A.w * s), h = Math.round(A.h * s), t = tiles();
   const ink = getScratch('ink', w, h, true), pap = getScratch('pap', w, h, true); ink.g.setTransform(s, 0, 0, s, 0, 0); pap.g.setTransform(s, 0, 0, s, 0, 0); pap.g.K = s;
-  const pg = makePage(card, asp, cfg, ink.g, pap.g), {hero, T, W, H} = pg, P = PAPERS[T.p], pal = PALETTES[cfg.palette] || PALETTES.archive, r = rng(hash(card.seed, 'print'));
+  const pg = makePage(card, asp, cfg, ink.g, pap.g), {hero, T, W, H} = pg, P1 = PAPERS[card.paper || T.p] || PAPERS[T.p], P = P1 === PAPERS.screen ? P1 : {...P1, fox: P1.fox * (1 + (cfg.age - 50) / 40 * (cfg.age > 50 ? 1.2 : 1)) + Math.max(0, cfg.age - 60) / 90, wear: P1.wear * (.6 + cfg.age / 125)}, pal = PALETTES[cfg.palette] || PALETTES.archive, r = rng(hash(card.seed, 'print'));
   ink.g.setTransform(1, 0, 0, 1, 0, 0); pap.g.setTransform(1, 0, 0, 1, 0, 0);
   /* ink spreading into the sheet: a faint halo around every letter */
   const halo = getScratch('halo', w, h); halo.g.drawImage(blurred(ink, 3 * s, 'hb'), 0, 0, w, h); ink.g.globalCompositeOperation = 'destination-over'; ink.g.globalAlpha = .2 * Math.min(1.4, P.rough) * Math.min(1.3, cfg.texture / 60); ink.g.drawImage(halo, 0, 0); ink.g.globalAlpha = 1; ink.g.globalCompositeOperation = 'source-over';
@@ -426,7 +480,7 @@ function inspect(card, asp, cfg) { aInk = aInk || auditInk(); aPap = aPap || aud
 /* =====================================================================
    SEQUENCE
    ===================================================================== */
-const DEFAULTS = {v: 1, word: 'Momentum', caps: 'auto', seed: 937, aspect: '9:16', duration: 8, fps: 30, cps: 12, ramp: true, heroSize: 76, heroX: 0, heroY: 0, upper: false, groups: Object.keys(GROUPS), variation: 100, texture: 60, grain: 35, camera: 35, highlight: 30, palette: 'archive', accent: '#a63a2e', marker: '#ecd159', title: true, titleFont: 'anton', reduced: false, custom: [], customOnly: false, locks: {}, removed: [], excluded: [], edits: {}};
+const DEFAULTS = {v: 2, word: 'Momentum', caps: 'auto', context: '', excludes: '', reading: '', useAs: 'auto', mode: 'generated', count: 0, mix: 60, lang: 'en', region: 'any', from: '', to: '', safe: true, articles: [], sites: [], approved: false, seed: 937, look: 0, move: 0, styles: Object.keys(STYLES), random: 80, age: 50, motion: 'classic', motionAmt: 50, anchor: 'centre', aspect: '9:16', duration: 8, fps: 30, cps: 12, ramp: true, heroSize: 76, heroX: 0, heroY: 0, upper: false, groups: Object.keys(GROUPS), variation: 100, texture: 60, grain: 35, camera: 35, highlight: 30, palette: 'archive', accent: '#a63a2e', marker: '#ecd159', title: true, titleFont: 'anton', reduced: false, custom: [], customOnly: false, locks: {}, removed: [], excluded: [], edits: {}};
 function timing(cfg) {
   const total = Math.max(1, Math.round(cfg.duration * cfg.fps)), tl = cfg.title ? Math.round(clamp(cfg.duration / 8, .35, 2) * cfg.fps) : 0, end = Math.max(1, total - tl), starts = []; let ph = 1, rate = 1;
   const cap = cfg.reduced ? 5 : 99;
@@ -436,39 +490,104 @@ function timing(cfg) {
   if (starts.length > 1 && end - starts[starts.length - 1] < .75 * Math.floor(cfg.fps / rate)) starts.pop();
   return {total, end, starts, titleAt: tl ? end : -1};
 }
-function build(cfg) {
-  use(cfg);
-  const tm = timing(cfg), n = tm.starts.length, ex = new Set(cfg.excluded), ok = t => !ex.has(t) && split(cfg.edits[t] ?? t);
-  const groups = new Set(cfg.groups.length ? cfg.groups : Object.keys(GROUPS)), tpls = Object.keys(TPL).filter(k => !TPL[k].hidden && TPL[k].f.some(f => groups.has(FONTS[f].g)));
-  const custom = cfg.custom.filter(t => split(t)), bags = {};
-  const bag = (id, list, keep) => { const b = bags[id] || (bags[id] = {i: 0, l: [], r: rng(hash(cfg.seed, 'bag', id))}); if (b.i >= b.l.length) { const last = b.l[b.l.length - 1], all = shuffle(list(), b.r), some = keep ? all.filter(keep) : all; b.l = some.length ? some : all; if (b.l.length > 1 && b.l[0] === last) b.l.push(b.l.shift()); b.i = 0; } return b.l[b.i++]; };
-  const H = CONTENT.headlines, Ps = CONTENT.passages;
-  /* your own headlines lead; the library fills the rest, or steps aside completely */
-  const mine = () => cfg.customOnly && custom.length;
-  const headPool = a => () => mine() ? custom : [...custom, ...H[a]], passPool = a => () => mine() ? custom : Ps[a];
-  const bodyAll = CONTENT.body.map((t, i) => i), notEx = t => !ex.has(t);
-  const locked = new Set(Object.values(cfg.locks).map(c => c.uid)), removed = new Set(cfg.removed), cards = []; let lastFont = '', heldFont = '';
-  let k = 0; const make = slot => { for (;;) {
-      const uid = cfg.seed + '.' + k, act = clamp(Math.floor(slot / Math.max(1, n) * 3), 0, 2), seed = hash(cfg.seed, 'card', k); k++;
-      const q = rng(seed), tpl = bag('tpl', () => Object.keys(TPL).filter(k => !TPL[k].hidden), k => tpls.includes(k)), T = TPL[tpl], src = T.src || (q() < .12 && T.L === 'mag' ? 'p' : 'h'); let fs = T.f.filter(f => groups.has(FONTS[f].g)), font = q.pick(fs); if (font === lastFont && fs.length > 1) font = fs[(fs.indexOf(font) + 1) % fs.length];
-      if (heldFont && q() * 100 > cfg.variation) font = heldFont; heldFont = lastFont = font;
-      const text = src === 'p' ? bag('p' + act, passPool(act), ok) : bag('h' + act, headPool(act), ok);
-      const c = {uid, seed, tpl, font, src, text, cs: src === 'p' && custom.indexOf(text) < 0 ? (tpl === 'hicopy' && q() < .5 ? 'U' : 'S') : q.pick([...T.cs]), deck: bag('deck', () => CONTENT.decks, notEx), kicker: bag('kick', () => CONTENT.kickers, notEx), mast: bag('mast', () => CONTENT.mastheads, notEx), folio: bag('fol', () => CONTENT.folios), cap: '', note: bag('note', () => CONTENT.notes), scene: q.pick(CONTENT.scenes), body: Array.from({length: 14}, () => bag('body', () => bodyAll, i => notEx(CONTENT.body[i]))), v: q(), pic: q() < .62, markRoll: q(), mark: q.pick(['hl', 'hl', 'ul', 'circ']), noteOn: q() < .4, misreg: q() < .16 ? (q() < .5 ? -1 : 1) : 0, keystone: q.r(-1, 1), bend: q.r(-1, 1), light: q(), window: q() < .28, foldRoll: q(), edge: q() < .16 ? 'top' : q() < .12 ? 'bottom' : ''};
-      c.cap = q.pick(CONTENT.captions[c.scene]);
-      if (!removed.has(uid) && !locked.has(uid)) return c; } };
-  for (let i = 0; i < n; i++) { const L = cfg.locks[i]; cards.push(L ? L : make(i)); }
-  if (tm.titleAt >= 0) { cards.push({uid: 'title', seed: hash(cfg.seed, 'title'), tpl: 'title', font: cfg.titleFont, src: 'h', text: WORD.f.T, cs: 'U', deck: '', kicker: '', mast: '', folio: '', body: [0], v: .5, markRoll: 1, keystone: 0, bend: 0, light: .15, window: false, foldRoll: 1, edge: '', isTitle: true}); tm.starts.push(tm.titleAt); }
-  return {cards, starts: tm.starts, total: tm.total, titleAt: tm.titleAt};
+/* What each cut says. Articles come first, in the user's order; the writer or the text pack
+   fills any gap, except when the user asked for authentic material only. */
+function items(cfg, n) {
+  use(cfg); const ok = t => split(cfg.edits[t] ?? t), out = cfg.articles.filter(a => a.format === 'image' ? IMAGES.has(a.img) : ok(a.text)), mine = !out.length ? cfg.custom.filter(ok) : [];
+  out.push(...mine.map(t => ({id: 'm' + hash(t).toString(36), text: t, format: 'headline', kind: 'manual'}))); const strict = cfg.articles.length ? cfg.mode === 'authentic' || cfg.mode === 'hybrid' || cfg.count > 0 : cfg.customOnly && mine.length;
+  if (out.length >= n || (out.length && strict)) return out; const have = new Set(out.map(a => Writer.key(a.text))), pats = Array.from({length: n}, (_, i) => i % 8 === 2 || i % 8 === 5 ? 'sentence' : 'headline'); let more;
+  if (CONTENT.themed) { const r = rng(hash(cfg.seed, 'pack')), bags = {}, bag = (id, l) => { const b = bags[id] ||= {i: 0, l: []}; if (b.i >= b.l.length) { b.l = shuffle(l, r); b.i = 0; } return b.l[b.i++]; }; more = pats.map((f, i) => { const act = clamp(Math.floor(i / n * 3), 0, 2), t = bag(f + act, (f === 'sentence' ? CONTENT.passages : CONTENT.headlines)[act].filter(ok)); return {id: 'p' + hash(t).toString(36), text: t, format: f, kind: 'generated', type: f === 'sentence' ? 'Article text' : 'Feature'}; }); }
+  else more = Writer.write(WORD.m, Math.min(n + out.length, 400), cfg.seed, cfg.caps, pats.concat(pats).slice(0, n + out.length));
+  for (const a of more) { if (out.length >= n) break; if (!have.has(Writer.key(a.text))) { have.add(Writer.key(a.text)); out.push(a); } } return out;
 }
+const lookSeed = cfg => cfg.look || hash(cfg.seed, 'look') % 999983, moveSeed = cfg => cfg.move || hash(cfg.seed, 'move') % 999983;
+const niceDate = d => { const m = /^(\d{4})(?:-(\d\d))?(?:-(\d\d))?/.exec(d || ''); return m ? [m[3] && +m[3], m[2] && 'January February March April May June July August September October November December'.split(' ')[m[2] - 1], m[1]].filter(Boolean).join(' ') : ''; };
+const clipWords = (t, n) => { const w = t.split(' '); return w.length <= n ? t : w.slice(0, n).join(' ').replace(/[,;:–-]$/, '') + '…'; };
+const REAL = new Set('vintagenews broadsheet clipping magazine literary photocopy archive newsletter swiss minimal tabloid digital academic spread sidebar'.split(' ')), REALP = new Set('pullquote bookpage letter hicopy magazine digital literary'.split(' '));
+/* How each cut looks. Several candidates are drawn up for every cut and the one least like its neighbours wins. */
+function build(cfg) {
+  use(cfg); const tm = timing(cfg), n = tm.starts.length, list = items(cfg, n), L0 = lookSeed(cfg), groups = new Set(cfg.groups.length ? cfg.groups : Object.keys(GROUPS)), on = new Set(cfg.styles.flatMap(s => STYLES[s]?.[1] || [])), ex = new Set(cfg.excluded), notEx = t => !ex.has(t), jit = cfg.random / 100;
+  const all = Object.keys(TPL).filter(k => !TPL[k].hidden), usable = k => TPL[k].f.some(f => groups.has(FONTS[f].g)), pick = f => { const [a, b, c] = [k => on.has(k) && usable(k) && f(k), k => usable(k) && f(k), f]; for (const t of [a, b, c]) { const l = all.filter(t); if (l.length) return l; } return all; };
+  const pools = {h: pick(k => !TPL[k].src), p: pick(k => TPL[k].src || TPL[k].L === 'mag'), rh: pick(k => REAL.has(k)), rp: pick(k => REALP.has(k))};
+  const bags = {}, bag = (id, l) => { const b = bags[id] ||= {i: 0, l: [], r: rng(hash(L0, 'bag', id))}; if (b.i >= b.l.length) { const last = b.l[b.l.length - 1]; b.l = shuffle(l.filter(notEx).length ? l.filter(notEx) : l, b.r); if (b.l.length > 1 && b.l[0] === last) b.l.push(b.l.shift()); b.i = 0; } return b.l[b.i++]; };
+  /* small print follows the words, not the look, so new visuals never change what is said */
+  const says = {}, say = (id, l, i) => { const k = id + l.length; says[k] ||= shuffle(l, rng(hash(cfg.seed, 'say', id))); let q = i % says[k].length, t = 0; while (ex.has(says[k][q]) && t++ < l.length) q = (q + 1) % l.length; return says[k][q]; }, own = CONTENT.own || 0, bodyIdx = CONTENT.body.map((t, i) => i).filter(i => notEx(CONTENT.body[i])), ownIdx = bodyIdx.filter(i => i < own), restIdx = bodyIdx.filter(i => i >= own);
+  const cards = [], used = {tpl: {}, font: {}, paper: {}}; let held = '';
+  for (let i = 0; i < n; i++) { const it = list[i % list.length]; if (!it) break; const L = cfg.locks[i]; if (L && (L.aid === it.id || !cfg.articles.length)) { cards.push(L); continue; }
+    const real = it.kind === 'authentic' && it.format !== 'image', p1 = cards[i - 1], p2 = cards[i - 2], p3 = cards[i - 3]; let best = null, bs = -1e9;
+    if (it.format === 'image') { const q = rng(hash(L0, 'img', i)); best = {tpl: 'image', font: 'oldstd', paper: 'scan', q: hash(L0, 'img', i), cs: 'A', v: q()}; }
+    else for (let c = 0; c < 9; c++) { const seed = hash(L0, 'look', i, c), q = rng(seed), P = pools[(real ? 'r' : '') + (it.format === 'sentence' ? 'p' : 'h')], tpl = q.pick(it.journal ? ['academic', 'literary', 'photocopy', 'minimal', 'newsletter', 'broadsheet'] : P), T = TPL[tpl], fs = T.f.filter(f => groups.has(FONTS[f].g)), F = fs.length ? fs : T.f; let font = q.pick(F); if (held && F.includes(held) && q() * 100 > cfg.variation) font = held;
+      const st = STOCK[T.L] || [T.p], paper = T.p === 'copy' || q() > jit ? T.p : q.pick(st), v = q(); let s = q() * .5; const same = (p, k) => p && !p.isTitle && p[k];
+      if (p1) { if (p1.tpl === tpl) s -= 6; if (TPL[p1.tpl].L === T.L) s -= 2.6; if (p1.font === font && cfg.variation > 20) s -= 4; if (FONTS[p1.font].g === FONTS[font].g) s -= 1; if (p1.paper === paper) s -= .7; } if (p2) { if (p2.tpl === tpl) s -= 2.5; if (p2.font === font) s -= 1; if (p2.paper === paper && p1.paper !== paper) s -= .8; } if (p3) { if (p3.tpl === tpl) s -= 1.4; if (p3.font === font) s -= .5; }
+      s -= (used.tpl[tpl] || 0) * .55 + (used.font[font] || 0) * .35 + (used.paper[paper] || 0) * .06; if (s > bs) { bs = s; best = {tpl, font, paper, v, q: seed, cs: real ? (T.cs === 'U' || (T.cs.includes('U') && q() < .3) ? 'U' : 'A') : it.format === 'sentence' ? (tpl === 'hicopy' && q() < .5 ? 'U' : 'S') : it.kind === 'generated' ? q.pick([...T.cs]) : q.pick([...T.cs])}; } }
+    const q = rng(hash(best.q, 'more')), k = i, T = TPL[best.tpl]; used.tpl[best.tpl] = (used.tpl[best.tpl] || 0) + 1; used.font[best.font] = (used.font[best.font] || 0) + 1; used.paper[best.paper] = (used.paper[best.paper] || 0) + 1; held = best.font;
+    const body = [ownIdx.length ? ownIdx[(i * 3 + hash(cfg.seed, 'own') % ownIdx.length) % ownIdx.length] : null, ownIdx.length > 1 ? ownIdx[(i * 3 + 1 + hash(cfg.seed, 'own') % ownIdx.length) % ownIdx.length] : null].filter(x => x !== null); for (let j = 0; body.length < 14 && j < 40; j++) { const src = restIdx.length ? restIdx : bodyIdx; if (!src.length) { body.push(0); break; } const x = src[(hash(cfg.seed, 'body') + i * 5 + j) % src.length]; if (!body.includes(x) || j > 24) body.push(x); }
+    const c = {uid: L0 + '.' + i, aid: it.id, seed: best.q, tpl: best.tpl, font: best.font, paper: best.paper, src: it.format === 'sentence' ? 'p' : 'h', text: it.text, cs: best.cs, deck: say('deck', CONTENT.decks, k), kicker: say('kick', CONTENT.kickers, k), mast: say('mast', CONTENT.mastheads, k), folio: say('fol', CONTENT.folios, k), note: say('note', CONTENT.notes, k), scene: bag('scene', CONTENT.scenes), body, v: best.v, pic: q() < .62, markRoll: q(), mark: q.pick(['hl', 'hl', 'ul', 'circ']), noteOn: q() < .4, misreg: q() < .16 * (.4 + jit) ? (q() < .5 ? -1 : 1) : 0, keystone: q.r(-1, 1) * (.4 + .75 * jit), bend: q.r(-1, 1) * (.4 + .75 * jit), light: q(), window: q() < .28, foldRoll: T.L === 'digital' ? 1 + q() : q(), edge: T.L === 'digital' ? '' : q() < .16 * (.4 + jit * .8) ? 'top' : q() < .12 * (.4 + jit * .8) ? 'bottom' : '', tone: q.r(-1, 1) * jit, bs: 1 + q.r(-.09, .13) * jit, cv: q() < .5 * jit ? q.pick([-1, 1]) : 0};
+    c.cap = CONTENT.captions[c.scene]?.length ? say('cap' + c.scene, CONTENT.captions[c.scene], k) : '';
+    if (it.format === 'image') Object.assign(c, {img: it.img, box: it.box, real: 1, mast: it.pub || '', folio: '', deck: '', kicker: ''});
+    /* an authentic page shows its real source and nothing invented */
+    if (real) Object.assign(c, {real: 1, mast: it.pub, folio: niceDate(it.date) || it.pub, kicker: it.journal ? 'Journal article' : 'As published', deck: it.format === 'headline' && it.around ? clipWords(it.around.split(/(?<=[.!?])\s/)[0], 22) : '', cap: '', noteOn: false});
+    cards.push(c); }
+  if (tm.titleAt >= 0) { cards.push({uid: 'title', seed: hash(L0, 'title'), tpl: 'title', font: cfg.titleFont, src: 'h', text: WORD.f.T, cs: 'U', deck: '', kicker: '', mast: '', folio: '', body: [0], v: .5, markRoll: 1, keystone: 0, bend: 0, light: .15, window: false, foldRoll: 1, edge: '', isTitle: true}); tm.starts.push(tm.titleAt); }
+  const seq = {cards, starts: tm.starts, total: tm.total, titleAt: tm.titleAt, items: list, look: L0, move: moveSeed(cfg), code: cfg.look || cfg.move ? [cfg.seed, lookSeed(cfg), moveSeed(cfg)].join('-') : String(cfg.seed)}; seq.moves = choreograph(cfg, seq); return seq;
+}
+/* A short description of a film, used to compare it with earlier ones */
+const signature = seq => { const c = seq.cards.filter(x => !x.isTitle); return {tpl: c.map(x => x.tpl), font: c.map(x => x.font), paper: c.map(x => x.paper), move: seq.moves.map(m => m.k), words: [...new Set(c.map(x => Writer.key(x.text)))], shapes: c.map(x => Writer.structure(x.text, WORD.m.word))}; };
 const cardAt = (seq, f) => { let lo = 0, hi = seq.starts.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; seq.starts[m] <= f ? lo = m : hi = m - 1; } return lo; };
 
-/* One video frame: the printed page, a camera move pinned to the word, then film grain. */
-function compose(g, page, seq, f, s, asp, cfg) {
-  const {w: W, h: H} = ASPECTS[asp], cam = cfg.camera / 100, t = f / cfg.fps, p = seq.total > 1 ? f / (seq.total - 1) : 0, e = p * p * (3 - 2 * p), rot = cam * .0045 * Math.sin(t * .9 + .4), z = 1 + cam * .055 * e + Math.abs(rot) * 2, cx = page.hero.cx * s, cy = page.hero.cy * s;
-  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
-  if (cam > 0) { g.translate(cx, cy); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy); }
-  g.drawImage(page, 0, 0, W * s, H * s); g.restore();
-  if (cfg.grain > 0) { const tk = Math.floor(t * 24 + 1e-6), r = rng(hash(cfg.seed, 'grain', tk)), tile = tiles().grain[tk & 3], D = N * s * 1.15, ox = -Math.floor(r() * D), oy = -Math.floor(r() * D); g.save(); g.globalAlpha = Math.min(1, cfg.grain / 100 * .42 * (s < .7 ? 1.35 : 1)); for (let y = oy; y < H * s; y += D) for (let x = ox; x < W * s; x += D) g.drawImage(tile, x, y, D, D); g.restore(); }
+/* =====================================================================
+   MOTION
+   How each page arrives. An entrance only uses the first part of a cut. From the frame it lands
+   until the next cut the page is untransformed, so the word is back on its anchor to the subpixel.
+   Most entrances are built around the word itself, so it never leaves the anchor at all.
+   ===================================================================== */
+const MOVES = {cut:{n:'Hard cut', d:0}, slide:{n:'Paper slides in', d:.2, off:1}, drop:{n:'Paper drops', d:.2}, flip:{n:'Page flips', d:.24}, torn:{n:'Torn clipping appears', d:.2}, stack:{n:'Paper stacks', d:.2, off:1}, push:{n:'Camera push-in', d:.22}, pull:{n:'Camera pull-out', d:.26}, copier:{n:'Photocopier reveal', d:.26}, stop:{n:'Stop-motion paper', d:.25, off:1}, rotate:{n:'Turns into place', d:.2}, whip:{n:'Whip pan', d:.17, off:1}, scan:{n:'Scanner reveal', d:.26}, unfold:{n:'Paper unfolds', d:.26}, turn:{n:'Magazine page turn', d:.28}};
+const MOTIONS = {classic:{n:'Classic Match Cut', t:'Clean, instant cuts', w:{cut:1}}, chaos:{n:'Organised Chaos', t:'Energetic, varied paper', w:{slide:3, drop:2, torn:2, stack:3, rotate:2, whip:2, flip:1, unfold:1, stop:1, cut:2}, amp:1.25}, cinematic:{n:'Cinematic', t:'Controlled depth', w:{push:3, pull:3, drop:1.5, turn:1, scan:.6, rotate:.8, cut:3}, amp:.7, slow:1.5}, vintage:{n:'Vintage Archive', t:'Aged, analogue movement', w:{scan:2, copier:2, unfold:2, torn:2, flip:1, stop:1, stack:1, cut:3}, amp:.85}, editorial:{n:'Editorial', t:'Magazine transitions', w:{turn:3, slide:2, push:2, pull:1.4, scan:1, cut:3}, amp:.8, slow:1.15}, stop:{n:'Stop Motion', t:'Tactile, frame by frame', w:{stop:5, stack:2, torn:2, rotate:1.5, unfold:1, cut:2}, amp:1, step:12}, all:{n:'Randomise All', t:'A curated mix of everything', w:Object.fromEntries(Object.keys(MOVES).map(k => [k, 1]))}};
+function choreograph(cfg, seq) {
+  const M = MOTIONS[cfg.motion] || MOTIONS.classic, r = rng(hash(seq.move, 'motion', cfg.motion)), amt = cfg.motionAmt / 100, out = [], count = {};
+  for (let i = 0; i < seq.cards.length; i++) { const len = (seq.starts[i + 1] ?? seq.total) - seq.starts[i], calm = cfg.reduced; let k = 'cut', bs = -9; const roll = r();
+    if (i && !(cfg.motion === 'classic') && amt > 0) for (const m in M.w) { if (calm && !['cut', 'push', 'pull', 'scan', 'copier'].includes(m)) continue; const w = m === 'cut' ? M.w.cut * (1.7 - amt * 1.4) : M.w[m]; let s = Math.log(Math.max(.05, w)) * .9 - Math.log(-Math.log(r() * .999 + .0005)); const a = out[i - 1]?.k, b = out[i - 2]?.k, c = out[i - 3]?.k; if (a === m) s -= m === 'cut' ? 1 : 9; if (b === m) s -= m === 'cut' ? .4 : 2.2; if (c === m && m !== 'cut') s -= 1; s -= (count[m] || 0) * .12 / w; if (s > bs) { bs = s; k = m; } }
+    if (seq.cards[i].isTitle && k !== 'cut') k = ['push', 'pull', 'drop', 'unfold', 'scan'].filter(x => M.w[x])[0] || 'cut';
+    const want = MOVES[k].d * (M.slow || 1) * (.7 + .6 * amt) * cfg.fps * (r.r(.85, 1.15)), land = k === 'cut' ? 0 : Math.max(0, Math.min(Math.round(want), Math.floor(len * .55), len - 2)); if (land < 1) k = 'cut'; count[k] = (count[k] || 0) + 1;
+    out.push({k, land: k === 'cut' ? 0 : land, dir: r.i(4), side: roll < .5 ? -1 : 1, amp: (.45 + 1.1 * amt) * (M.amp || 1) * (calm ? .5 : 1), step: M.step || (k === 'stop' ? 12 : 0), seed: hash(seq.move, i)}); }
+  /* avoid the same direction twice running */
+  for (let i = 1; i < out.length; i++) if (MOVES[out[i].k].off && MOVES[out[i - 1].k].off && out[i].dir === out[i - 1].dir) out[i].dir = (out[i].dir + 1 + (out[i].seed & 1)) % 4; return out;
 }
-return {ASPECTS, FONTS, GROUPS, TPL, PALETTES, DEFAULTS, loadFonts, build, bake, compose, cardAt, inspect, split, use, word: k => WORD.f[k], clamp, mk, hash, fitHero, optical, TEXTFONTS};
+/* Where the incoming word is, k frames into a cut, relative to its anchor. All zero once landed. */
+function pose(mv, k, fps, W, H) {
+  const Z = {x: 0, y: 0, rot: 0, sx: 1, sy: 1, t: 1}; if (!mv || k >= mv.land) return Z; let t = (k + 1) / (mv.land + 1); if (mv.step) { const q = Math.max(1, Math.round(fps / mv.step)); t = (Math.floor(k / q) * q + 1) / (mv.land + 1); } const e = 1 - (1 - t) ** 3, o = 1 - e, a = mv.amp, D = [[-1, 0], [1, 0], [0, -1], [0, 1]][mv.dir];
+  switch (mv.k) {
+    case 'slide': return {...Z, t, x: D[0] * W * 1.04 * o, y: D[1] * H * 1.04 * o, rot: mv.side * .03 * a * o};
+    case 'stack': return {...Z, t, x: D[0] * W * .5 * o * a, y: (D[1] || .5) * H * .42 * o * a, rot: mv.side * .1 * a * o, sx: 1 + .03 * o, sy: 1 + .03 * o};
+    case 'whip': return {...Z, t, x: mv.side * W * 1.15 * o, y: 0};
+    case 'drop': return {...Z, t, rot: mv.side * .05 * a * o, sx: 1 + .34 * a * o, sy: 1 + .34 * a * o};
+    case 'push': return {...Z, t, sx: 1 - .2 * a * o, sy: 1 - .2 * a * o};
+    case 'pull': return {...Z, t, sx: 1 + .28 * a * o, sy: 1 + .28 * a * o};
+    case 'rotate': return {...Z, t, rot: mv.side * .17 * a * o, sx: 1 + .08 * o, sy: 1 + .08 * o};
+    case 'stop': { const r = rng(hash(mv.seed, Math.round(t * 1000))); return {...Z, t, x: r.r(-1, 1) * W * .06 * a * (1 - t), y: r.r(-1, 1) * H * .05 * a * (1 - t), rot: r.r(-1, 1) * .07 * a * (1 - t), sx: 1 + .02 * (1 - t), sy: 1 + .02 * (1 - t)}; }
+    case 'flip': return {...Z, t, sx: t < .5 ? 0 : Math.sin((t - .5) * Math.PI)};
+    default: return {...Z, t}; }
+}
+/* One video frame: the outgoing page, the incoming page, a camera move pinned to the word, then film grain. */
+function compose(g, page, seq, f, s, asp, cfg, prev) {
+  const {w: W, h: H} = ASPECTS[asp], w = W * s, h = H * s, cam = cfg.camera / 100, tm = f / cfg.fps, p = seq.total > 1 ? f / (seq.total - 1) : 0, e = p * p * (3 - 2 * p), rot = cam * .0045 * Math.sin(tm * .9 + .4), z = 1 + cam * .055 * e + Math.abs(rot) * 2, cx = page.hero.cx * s, cy = page.hero.cy * s, i = cardAt(seq, f), k = f - seq.starts[i], mv = seq.moves?.[i], P = prev && mv && k < mv.land ? pose(mv, k, cfg.fps, W, H) : null;
+  g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.beginPath(); g.rect(0, 0, w, h); g.clip();
+  if (cam > 0) { g.translate(cx, cy); g.rotate(rot); g.scale(z, z); g.translate(-cx, -cy); }
+  const put = (pg, q = {}, shade) => { g.save(); g.translate(cx + (q.x || 0) * s, cy + (q.y || 0) * s); if (q.rot) g.rotate(q.rot); g.scale(q.sx ?? 1, q.sy ?? 1); g.translate(-cx, -cy); if (shade) { g.shadowColor = `rgba(12,9,5,${shade})`; g.shadowBlur = 60 * s; g.shadowOffsetY = 22 * s; } g.drawImage(pg, 0, 0, w, h); g.restore(); };
+  if (!P) put(page);
+  else { const o = 1 - (1 - (1 - P.t) ** 3), r = rng(mv.seed), dark = a => { g.fillStyle = `rgba(14,11,7,${a})`; g.fillRect(-w, -h, w * 3, h * 3); };
+    switch (mv.k) {
+      case 'slide': case 'stack': case 'stop': case 'rotate': case 'push': put(prev, mv.k === 'push' ? {sx: 1.02, sy: 1.02} : {}); dark(.16 * P.t); put(page, P, .55); break;
+      case 'whip': { const n = 5, d = -mv.side * W * 1.15 * (1 - Math.abs(P.x) / (W * 1.15)); for (let j = 0; j < n; j++) { g.globalAlpha = 1 / (j + 1); const sm = (j - 2) * Math.min(W * .02, Math.abs(P.x) * .1); put(prev, {x: d + sm}); put(page, {x: P.x + sm}); } g.globalAlpha = 1; break; }
+      case 'drop': case 'pull': put(prev); put(page, P, .5); break;
+      case 'flip': g.fillStyle = '#b3aa98'; g.fillRect(-w, -h, w * 3, h * 3); P.t < .5 ? put(prev, {sx: Math.max(.02, Math.cos(P.t * Math.PI))}) : put(page, {sx: Math.max(.02, P.sx)}); dark(.14 * Math.sin(P.t * Math.PI)); break;
+      case 'scan': case 'copier': { const c = mv.k === 'copier', v = c || mv.dir > 1, back = mv.side < 0, q = (back ? 1 - P.t : P.t); put(prev); g.save(); g.beginPath(); v ? g.rect(-w, back ? q * h : -h, w * 3, back ? h * 2 : h + q * h) : g.rect(back ? q * w : -w, -h, back ? w * 2 : w + q * w, h * 3); g.clip(); put(page); g.restore(); const bw = (c ? .16 : .05) * (v ? h : w), at = q * (v ? h : w), G = v ? g.createLinearGradient(0, at - bw, 0, at + bw) : g.createLinearGradient(at - bw, 0, at + bw, 0), lum = c ? '255,253,240' : '225,240,235'; G.addColorStop(0, `rgba(${lum},0)`); G.addColorStop(.5, `rgba(${lum},${cfg.reduced ? .2 : c ? .5 : .55})`); G.addColorStop(1, `rgba(${lum},0)`); g.fillStyle = G; v ? g.fillRect(-w, at - bw, w * 3, bw * 2) : g.fillRect(at - bw, -h, bw * 2, h * 3); break; }
+      case 'torn': { put(prev); dark(.14); const b = page.hero, q = P.t * P.t, X = (b.w * .56 + (W * .8 - b.w * .56) * q) * s, Y = (b.h * .8 + H * .03 + (H * .8 - b.h * .8) * q) * s, N = 46, pt = grow => { g.beginPath(); const rr = rng(mv.seed); for (let j = 0; j < N; j++) { const a = j / N * Math.PI * 2, sq = Math.max(Math.abs(Math.cos(a)), Math.abs(Math.sin(a))), jag = 1 + rr.r(-.035, .035); const x = cx + Math.cos(a) / sq * X * jag * grow, y = cy + Math.sin(a) / sq * Y * jag * grow; j ? g.lineTo(x, y) : g.moveTo(x, y); } g.closePath(); }; g.save(); g.shadowColor = 'rgba(12,9,5,.55)'; g.shadowBlur = 40 * s; g.shadowOffsetY = 14 * s; g.fillStyle = '#f4f0e6'; pt(1.02); g.fill(); g.restore(); g.save(); pt(1); g.clip(); put(page); g.restore(); break; }
+      case 'unfold': { put(prev); dark(.18 * P.t); const b = page.hero, y0 = Math.max(0, (b.cy - b.h / 2 - H * .07)) * s, y1 = Math.min(H, b.cy + b.h / 2 + H * .07) * s, a = Math.min(1, P.t * 1.7), c = Math.max(0, (P.t - .3) / .7), sw = page.width / w, sh = page.height / h, strip = (sy, ey, k2, up) => { const d = (ey - sy) * Math.sin(k2 * Math.PI / 2); if (d < 1) return; g.drawImage(page, 0, sy * sh, page.width, (ey - sy) * sh, 0, up ? ey - d : sy, w, d); g.fillStyle = `rgba(14,11,7,${.38 * (1 - k2)})`; g.fillRect(0, up ? ey - d : sy, w, d); }; g.save(); g.shadowColor = 'rgba(12,9,5,.5)'; g.shadowBlur = 50 * s; g.drawImage(page, 0, y0 * sh, page.width, (y1 - y0) * sh, 0, y0, w, y1 - y0); g.restore(); strip(0, y0, a, true); strip(y1, h, c, false); break; }
+      case 'turn': { put(page); const back = mv.side < 0, q = 1 - (1 - P.t) ** 2, x = (back ? q : 1 - q) * w, cw = w * .2 * Math.sin(Math.min(1, q + .12) * Math.PI) + 2; g.save(); g.beginPath(); back ? g.rect(x, -h, w * 2, h * 3) : g.rect(-w, -h, w + x, h * 3); g.clip(); put(prev); g.restore(); const a0 = back ? x - cw : x, G = g.createLinearGradient(back ? x : x, 0, back ? x - cw : x + cw, 0); G.addColorStop(0, '#8d8678'); G.addColorStop(.28, '#e9e3d5'); G.addColorStop(.7, '#d5cdbc'); G.addColorStop(1, '#a39b8b'); g.save(); g.shadowColor = 'rgba(12,9,5,.5)'; g.shadowBlur = 50 * s; g.fillStyle = G; g.fillRect(a0, -h * .05, cw, h * 1.1); g.restore(); break; }
+      default: put(page); } }
+  g.restore();
+  if (cfg.grain > 0) { const tk = Math.floor(tm * 24 + 1e-6), r = rng(hash(seq.look ?? cfg.seed, 'grain', tk)), tile = tiles().grain[tk & 3], D = N * s * 1.15, ox = -Math.floor(r() * D), oy = -Math.floor(r() * D); g.save(); g.globalAlpha = Math.min(1, cfg.grain / 100 * .42 * (s < .7 ? 1.35 : 1)); for (let y = oy; y < h; y += D) for (let x = ox; x < w; x += D) g.drawImage(tile, x, y, D, D); g.restore(); }
+}
+return {ASPECTS, FONTS, GROUPS, TPL, PALETTES, STYLES, MOTIONS, MOVES, IMAGES, meaning, items, signature, pose, widthFor, get content() { return CONTENT; }, DEFAULTS, loadFonts, build, bake, compose, cardAt, inspect, split, use, word: k => WORD.f[k], clamp, mk, hash, fitHero, optical, TEXTFONTS};
 })();

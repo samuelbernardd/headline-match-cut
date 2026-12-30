@@ -15,9 +15,9 @@ const valid = w => /[\p{L}\p{N}]/u.test(w) && /^[A-Za-z0-9À-ÖØ-öø-ÿ&’\- 
 const same = (a, b) => norm(a).toLowerCase() === norm(b).toLowerCase();
 const cap = s => s.replace(/\p{L}/u, c => c.toUpperCase());
 /* U: capitals, T: headline, I: start of a sentence, S: inside a sentence */
-function forms(word, caps) {
+function forms(word, caps, statement) {
   const w = norm(word), low = w.toLowerCase(), title = low.split(' ').map(cap).join(' ');
-  if (caps === 'exact') return {U: w, T: w, I: w, S: w};
+  if (caps === 'exact') return {U: w, T: w, I: w, S: w}; if (statement && caps !== 'name') return {U: w.toUpperCase(), T: title, I: cap(low), S: cap(low)};
   return {U: w.toUpperCase(), T: title, I: caps === 'name' ? title : cap(low), S: caps === 'name' ? title : low};
 }
 const guessCaps = w => /\p{Ll}\p{Lu}/u.test(w) ? 'exact' : 'auto';
@@ -32,7 +32,7 @@ function cleanPack(p) {
   const sc = strs(p.scenes, 20).filter(s => s in PACKS.base.captions); if (sc.length) o.scenes = sc; if (p.settings && typeof p.settings === 'object') o.settings = p.settings; return o;
 }
 function expand(v, f, head) { if (typeof v === 'string') return v.replace(/(^|[.?!]\s+)?\{w\}/g, (m, at) => at === undefined ? (head ? f.T : f.S) : at + (head ? f.T : f.I)); if (Array.isArray(v)) return v.map(x => expand(x, f, head)); return v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, expand(x, f, head)])) : v; }
-function select(word, f) { const b = PACKS.base, p = PACKS.pack && same(PACKS.pack.word, word) ? PACKS.pack : null, o = {}; for (const k in b) { const v = p && p[k] ? (k === 'captions' || k === 'labels' ? {...b[k], ...p[k]} : p[k]) : b[k]; o[k] = ['word', 'name', 'proper', 'scenes'].includes(k) ? v : expand(v, f, ['headlines', 'kickers', 'mastheads'].includes(k)); } o.themed = !!p; return o; }
+function select(word, f, extra) { const b = PACKS.base, p = PACKS.pack && same(PACKS.pack.word, word) ? PACKS.pack : null, o = {}; for (const k in b) { const v = p && p[k] ? (k === 'captions' || k === 'labels' ? {...b[k], ...p[k]} : p[k]) : b[k]; o[k] = ['word', 'name', 'proper', 'scenes'].includes(k) ? v : expand(v, f, ['headlines', 'kickers', 'mastheads'].includes(k)); } if (extra && !p) for (const k of ['decks', 'body']) if (extra[k]?.length >= 5) o[k] = k === 'body' ? [...extra.body, ...o.body.slice(0, 24 - extra.body.length)] : extra[k].concat(o[k].slice(0, 6)); o.own = extra && !p ? extra.body.length : 0; o.themed = !!p; return o; }
 return {norm, valid, same, forms, guessCaps, matcher, cleanPack, select};
 })();
 PACKS.pack = PACKS.embedded = Library.cleanPack(PACKS.pack);

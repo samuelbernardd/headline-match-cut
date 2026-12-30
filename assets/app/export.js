@@ -30,8 +30,8 @@ async function codec(kind, w, h, fps, q) {
 }
 /* Renders frame f of the sequence at any size. Pages are printed once per cut and reused. */
 function renderer(cfg, seq, asp, s) {
-  const A = Engine.ASPECTS[asp], c = Engine.mk(A.w * s, A.h * s); let at = -1, page = null;
-  return {canvas: c, draw(f) { const i = Engine.cardAt(seq, f); if (i !== at) { page = Engine.bake(seq.cards[i], asp, s, cfg); at = i; } Engine.compose(c.g, page, seq, f, s, asp, cfg); return c; }};
+  const A = Engine.ASPECTS[asp], c = Engine.mk(A.w * s, A.h * s), pages = new Map(), page = i => { let p = pages.get(i); if (!p) { p = Engine.bake(seq.cards[i], asp, s, cfg); pages.set(i, p); for (const k of pages.keys()) if (k < i - 1 || k > i + 1) pages.delete(k); } return p; };
+  return {canvas: c, draw(f) { const i = Engine.cardAt(seq, f), moving = i > 0 && f - seq.starts[i] < (seq.moves[i]?.land || 0), prev = moving ? page(i - 1) : null; Engine.compose(c.g, page(i), seq, f, s, asp, cfg, prev); return c; }};
 }
 async function video(kind, cfg, seq, asp, s, q, on, stop) {
   const R = renderer(cfg, seq, asp, s), {width: w, height: h} = R.canvas, fps = cfg.fps, conf = await codec(kind, w, h, fps, q);
