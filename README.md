@@ -19,7 +19,7 @@ It works three ways:
 - 28 kinds of publication in 13 typeface families, on simulated paper, folds, halftones and ink
 - 14 ways for paper to arrive, in 7 motion styles, or clean hard cuts
 - A memory of past films, so new ones do not repeat, and a seed that brings any film back
-- 9:16, 16:9, 4:5 and 1:1, each laid out separately
+- 9:16, 16:9, 4:5, 1:1 or any custom size, such as 3350 × 1080 for an LED wall, each laid out separately
 - MP4, WebM, PNG stills and PNG sequences at 1080p or 4K, 24 to 60 fps
 - No watermark, account or tracking
 - Every line of text can be reviewed, edited or removed before export
@@ -65,6 +65,7 @@ Without them, Claude gives you the app file and you press Export yourself.
 ```bash
 python3 scripts/render.py docs/index.html --word "Momentum" --context "business growth" --aspect 9:16,16:9
 python3 scripts/render.py docs/index.html --word "Freedom" --worlds 5
+python3 scripts/render.py docs/index.html --word "Welcome" --aspect 3350x1080
 python3 scripts/build.py --pack examples/coffee.json --out coffee.html
 ```
 

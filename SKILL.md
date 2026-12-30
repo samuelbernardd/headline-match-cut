@@ -1,6 +1,6 @@
 ---
 name: headline-match-cut
-description: Make a text match cut video, the effect where one word or short phrase stays locked in the centre of the frame while newspapers, magazines, posters, letters and web articles cut or slide rapidly around it. Use this whenever someone asks for a text match cut, newspaper or headline match cut, word match cut, newspaper clipping effect, rapid headline montage, or a kinetic typography hook, teaser or title built on one word for Reels, TikTok, Shorts, YouTube or an event screen, even if they only describe the look. Works out what the word should mean, finds real published headlines and checks their sources, writes original ones, or mixes both, then delivers an MP4, WebM or PNGs in 9:16, 16:9, 4:5 and 1:1, plus an editable offline app. Also use it to make fresh visual versions of an approved match cut without changing its words.
+description: Make a text match cut video, the effect where one word or short phrase stays locked in the centre of the frame while newspapers, magazines, posters, letters and web articles cut or slide rapidly around it. Use this whenever someone asks for a text match cut, newspaper or headline match cut, word match cut, newspaper clipping effect, rapid headline montage, or a kinetic typography hook, teaser or title built on one word for Reels, TikTok, Shorts, YouTube or an event screen, even if they only describe the look. Works out what the word should mean, finds real published headlines and checks their sources, writes original ones, or mixes both, then delivers an MP4, WebM or PNGs in 9:16, 16:9, 4:5, 1:1 or any custom pixel size such as an LED wall, plus an editable offline app. Also use it to make fresh visual versions of an approved match cut without changing its words.
 license: MIT. Bundled typefaces and libraries keep their own licences, see THIRD_PARTY_NOTICES.md.
 compatibility: Building needs Python 3.9+. Rendering video without opening the app needs Playwright and Google Chrome or Microsoft Edge. Finding real articles needs web search or internet access.
 ---
@@ -76,6 +76,8 @@ Use `my-word.html` as APP for a pack, or `docs/index.html` for a project. `--che
 python3 scripts/render.py APP.html --project project.json --aspect 9:16,16:9,4:5,1:1 --out renders
 ```
 
+**Custom sizes.** `--aspect` also takes exact pixels, alone or mixed with the others: `--aspect 3350x1080,9:16`. Use this for LED walls, stage screens, banners and projector blends. Sides must be even, from 240 to 8000 pixels, and no more than 10 to 1; anything else is adjusted and reported. Pages are laid out afresh for the shape, not stretched. Ask for the exact pixel size of the screen if they only say "for our LED wall". On very wide canvases the word is held to a height that leaves room for a page around it, so it fills less of the width. If MP4 fails at a very large size, use `--format webm` or PNGs.
+
 Useful options: `--motion classic|chaos|cinematic|vintage|editorial|stop|all`, `--duration 6`, `--cps 9` (cuts per second at full speed), `--seed 42`, `--fps 24`, `--size 4k`, `--format webm|cuts|png`. Everything else goes in `--set`, listed in `references/text-pack.md`.
 
 Motion needs a few frames per cut to be seen, so use about 6 to 8 cuts per second with anything but Classic.
@@ -117,4 +119,4 @@ An app built on their own Mac opens normally. A downloaded copy shows a security
 
 ## Changing things
 
-`references/how-it-works.md` maps the code: meaning, search, writing, layouts, motion, the word lock, history and seeds. After changing layouts, typefaces or motion, run `--check` in all four shapes with a short word, a long phrase and one with descenders, since those break first.
+`references/how-it-works.md` maps the code: meaning, search, writing, layouts, motion, the word lock, history and seeds. After changing layouts, typefaces or motion, run `--check` in all four shapes and one very wide custom size with a short word, a long phrase and one with descenders, since those break first.
