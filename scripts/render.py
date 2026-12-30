@@ -9,12 +9,12 @@
 Needs Playwright (pip install playwright) and Google Chrome or Microsoft Edge, which include the
 H.264 encoder that MP4 needs. Playwright's own Chromium works for WebM, PNG, --check and --sheet.
 """
-import argparse, base64, json, pathlib, sys
+import argparse, base64, json, pathlib, re, sys
 
 try: from playwright.sync_api import sync_playwright, Error as PWError
 except ImportError: sys.exit('Playwright is not installed. Run: pip install playwright\nOr open the HTML file in Chrome and use its Export button.')
 
-SHEET = '''async ([aspect, cols]) => { const {cfg, seq} = MATCHCUT, A = Engine.ASPECTS[aspect], s = 300 / A.w, w = 300, h = Math.round(A.h * s), n = seq.cards.length, pick = Array.from({length: Math.min(n, cols * 3)}, (_, i, t) => Math.round(i * (n - 1) / Math.max(1, Math.min(n, cols * 3) - 1)));
+SHEET = '''async ([aspect, cols]) => { const {cfg, seq} = MATCHCUT, A = Engine.ASPECTS[aspect], w = A.w / A.h > 2.2 ? 700 : 300, s = w / A.w, h = Math.round(A.h * s), n = seq.cards.length, pick = Array.from({length: Math.min(n, cols * 3)}, (_, i, t) => Math.round(i * (n - 1) / Math.max(1, Math.min(n, cols * 3) - 1)));
   const o = Engine.mk(cols * (w + 6), Math.ceil(pick.length / cols) * (h + 6)); pick.forEach((k, i) => o.g.drawImage(Engine.bake(seq.cards[k], aspect, s * 2, cfg), (i % cols) * (w + 6), Math.floor(i / cols) * (h + 6), w, h)); return o.toDataURL('image/jpeg', .9); }'''
 
 # For every typeface and capitalisation: scan the word's true inked edges and compare them with the frame's anchor.
@@ -35,13 +35,14 @@ def main():
     p.add_argument('app', type=pathlib.Path); p.add_argument('--word'); p.add_argument('--caps', choices=['auto', 'name', 'exact'])
     p.add_argument('--context', help='what the word should mean'); p.add_argument('--motion', choices=['classic', 'chaos', 'cinematic', 'vintage', 'editorial', 'stop', 'all']); p.add_argument('--worlds', type=int, help='render this many treatments of the same words')
     p.add_argument('--project', type=pathlib.Path, help='open a saved project or text pack first')
-    p.add_argument('--aspect', default='9:16', help='9:16, 16:9, 4:5, 1:1, or several separated by commas'); p.add_argument('--format', choices=['mp4', 'webm', 'cuts', 'png'], default='mp4', help='cuts: one PNG per cut (ZIP). png: the opening frame')
+    p.add_argument('--aspect', default='9:16', help='9:16, 16:9, 4:5, 1:1, or an exact size such as 3350x1080, or several separated by commas'); p.add_argument('--format', choices=['mp4', 'webm', 'cuts', 'png'], default='mp4', help='cuts: one PNG per cut (ZIP). png: the opening frame')
     p.add_argument('--duration', type=float); p.add_argument('--fps', type=int, choices=[24, 25, 30, 60]); p.add_argument('--cps', type=float, help='cuts per second at full speed'); p.add_argument('--seed', type=int); p.add_argument('--size', choices=['1080p', '4k'], default='1080p')
     p.add_argument('--set', type=json.loads, default={}, help='any other settings, as JSON'); p.add_argument('--out', type=pathlib.Path, default=pathlib.Path('renders'))
     p.add_argument('--check', action='store_true', help='measure the word lock instead of rendering'); p.add_argument('--sheet', type=pathlib.Path, help='save a contact sheet instead of rendering'); p.add_argument('--text', type=pathlib.Path, help='save all the text in the film instead of rendering')
     a = p.parse_args(); aspects = a.aspect.split(',')
     if not a.app.is_file(): p.error(f'{a.app} does not exist. Build it with scripts/build.py.')
-    if set(aspects) - {'9:16', '16:9', '4:5', '1:1'}: p.error('Aspect ratios are 9:16, 16:9, 4:5 and 1:1.')
+    sizes = {x: tuple(map(int, re.split('[x×]', x.lower()))) for x in aspects if re.fullmatch(r'\d{3,4}[xX×]\d{3,4}', x)}
+    if set(aspects) - {'9:16', '16:9', '4:5', '1:1'} - set(sizes): p.error('Use 9:16, 16:9, 4:5, 1:1 or a size in pixels such as 3350x1080.')
     settings = {**a.set, **{k: v for k in ('word', 'context', 'motion', 'caps', 'duration', 'fps', 'cps', 'seed') if (v := getattr(a, k)) is not None}}; failed = False
     with sync_playwright() as pw:
         browser = None
@@ -56,20 +57,27 @@ def main():
             if 'not a project' in page.inner_text('#toast'): sys.exit(f'{a.project} is not a project or text pack.')
         cfg = page.evaluate('s => MATCHCUT.set(s)', settings)
         if a.word and cfg['word'].lower() != a.word.replace("'", '’').strip().lower(): sys.exit(f'"{a.word}" cannot be used: up to 24 characters, Western European Latin letters and numbers.')
+        def shape(x):
+            """Switch to a size, returning the name the app knows it by."""
+            if x not in sizes: return x
+            w, h = sizes[x]; got = page.evaluate("z => MATCHCUT.set({aspect: 'custom', size: z}).size", {'w': w, 'h': h}); page.wait_for_timeout(150)
+            if (got['w'], got['h']) != (w, h): print(f"note: {w} x {h} was adjusted to {got['w']} x {got['h']}. Sides must be even, 240 to 8000 pixels, and no more than 10 to 1.")
+            return 'custom'
         if a.text: a.text.write_text(page.evaluate('MATCHCUT.text()'), encoding='utf8'); print('Wrote', a.text)
         if a.check:
             for asp in aspects:
-                r = page.evaluate(CHECK, asp); bad = r.pop('bad'); failed |= bool(bad); print('FAIL' if bad else 'PASS', json.dumps(r)); [print('  ', json.dumps(b)) for b in bad]
+                r = {**page.evaluate(CHECK, shape(asp)), 'aspect': asp}; bad = r.pop('bad'); failed |= bool(bad); print('FAIL' if bad else 'PASS', json.dumps(r)); [print('  ', json.dumps(b)) for b in bad]
         if a.sheet:
             for asp in aspects:
-                f = a.sheet if len(aspects) == 1 else a.sheet.with_stem(f"{a.sheet.stem}_{asp.replace(':', 'x')}"); f.write_bytes(base64.b64decode(page.evaluate(SHEET, [asp, {'9:16': 8, '4:5': 7, '1:1': 6}.get(asp, 5)]).split(',')[1])); print('Wrote', f)
+                f = a.sheet if len(aspects) == 1 else a.sheet.with_stem(f"{a.sheet.stem}_{asp.replace(':', 'x')}"); f.write_bytes(base64.b64decode(page.evaluate(SHEET, [shape(asp), {'9:16': 8, '4:5': 7, '1:1': 6}.get(asp, 5 if asp not in sizes else 2 if sizes[asp][0] > sizes[asp][1] * 2.2 else 6)]).split(',')[1])); print('Wrote', f)
         if not (a.check or a.sheet or a.text):
           for turn in range(max(1, a.worlds or 1)):
             if a.worlds: print('World:', page.evaluate('MATCHCUT.keepWords()')); page.wait_for_timeout(200)
-            a.out.mkdir(parents=True, exist_ok=True); page.click('#export'); page.select_option('#xf', a.format); page.select_option('#xs', '2' if a.size == '4k' else '1')
-            for asp in aspects:
+            a.out.mkdir(parents=True, exist_ok=True)
+            for want in aspects:
+                asp = shape(want); page.click('#export') if not page.is_visible('#xgo') else None; page.select_option('#xf', a.format); page.select_option('#xs', '2' if a.size == '4k' else '1')
                 page.click(f'#xa [data-a="{asp}"]') if page.get_attribute(f'#xa [data-a="{asp}"]', 'aria-pressed') != 'true' else None
-                for o in {'9:16', '16:9', '4:5', '1:1'} - {asp}:
+                for o in {'9:16', '16:9', '4:5', '1:1', 'custom'} - {asp}:
                     if page.get_attribute(f'#xa [data-a="{o}"]', 'aria-pressed') == 'true': page.click(f'#xa [data-a="{o}"]')
                 page.wait_for_function('!document.getElementById("xgo").disabled'); got = []; grab = lambda d: got.append(d); page.on('download', grab); page.click('#xgo')
                 page.wait_for_function('document.getElementById("xcancel").hidden', timeout=3600000); note = page.inner_text('#xpt'); page.wait_for_timeout(300); page.remove_listener('download', grab)
