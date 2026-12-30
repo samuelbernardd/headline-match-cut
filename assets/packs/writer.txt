@@ -1,0 +1,729 @@
+# Original headline patterns for the built-in writer.
+# Line = CODE: text.  N news, F feature, E editorial, C community, H human interest, M magazine, K column,
+# S short, L long, Q pull quote, B article sentence, D subheading, P background paragraph.
+# {w} is the word. {a|b} picks one. [is|are] agrees with a singular or plural word.
+== faith
+N: {Churches|Congregations|Pastors} Across the {Region|Valley|City} Prepare for {w}
+N: Prayer {Meetings|Rooms|Groups} Fill as Talk of {w} Spreads
+N: Doors Open Early as {Families Arrive|Crowds Come|Whole Streets Come} Looking for {w}
+N: {Baptisms at Dawn|A Riverside Baptism|A Packed Sunday Night} Marks a New Season of {w}
+N: {Students|Young Adults|Teenagers} Lead the Call for {w} on Campus
+N: Churches Unite Ahead of a New Season of {w}
+N: {Town Hall|School Gym|Old Theatre} Overflows on First Night of {w} Gathering
+C: {Eastgate|Millbrook|Riverside} Church Sets Out More Chairs for {w}
+C: Neighbours Invited to a Weekend of {w} and {Worship|Prayer|Good Food}
+C: {Seven|Five|Twelve} Churches, One Car Park and a Prayer for {w}
+C: The {Street|Cul-de-Sac|Apartment Block} That Began Praying for {w}
+C: {Choir|Kitchen|Welcome} Team Needed as {w} [Draws|Draw] New Faces
+H: She Prayed {Thirty|Twenty|Eleven} Years for {w}. Her {Son|Brother|Husband} Walked In on Sunday
+H: ‘I Came for My {Sister|Mum|Flatmate} and Found {w}’
+H: The {Bus Driver|Night Nurse|School Caretaker} Who Prays for {w} on Every Shift
+H: He Left Church at Nineteen. {w} Brought Him Home
+H: A Father, a Daughter and the {w} Neither of Them Expected
+H: From the Back Row to the Baptism Pool, a Story of {w}
+F: The People Behind a Growing {Spiritual |Local |}{w}
+F: Inside the Prayer Room Where {w} Began
+F: What {w} Looks Like on a {Tuesday Night|Wet Thursday|Monday Morning}
+F: Kitchen Tables, Borrowed Bibles and the Beginnings of {w}
+F: The Quiet Years of Prayer Before {w}
+F: How One {Small Group|Youth Group|Choir} Made Room for {w}
+F: After the Altar Call, Where {w} [Goes|Go] Next
+E: The Church Was Made for {w}
+E: {w} Will Not Come by Committee
+E: Pray for {w}, Then Put the Kettle On
+E: Before We Ask for {w}, Let Us Learn to Love
+E: {w} [Has|Have] Always Begun with Ordinary People
+E: We Asked for {w}. Are We Ready for People?
+K: Notes from the {Second|Last} Pew: On {w}
+K: A Pastor’s Monday Thoughts on {w}
+K: Dear Church, About This {w}
+M: A Season of {w}
+M: {w} and the Road Home
+M: Portraits from a Year of {w}
+M: Grace, Grit and {w}
+M: Jesus at the Centre of {w}
+S: {w} [Is|Are] Here
+S: {w}. Come and See
+S: Ready for {w}
+S: Jesus, Joy and {w}
+S: Say Yes to {w}
+S: Come Home to {w}
+S: One Name. One {w}.
+L: They Came with Questions, Stayed for Supper and Found Themselves in the Middle of {w}
+L: When a Handful of Friends Began to Pray for {w}, Nobody Expected the Whole {Street|Town|School} to Come
+L: It Started with Soup, a Guitar and an Open Door. Now the Town Is Talking About {w}
+L: How a Church That Nearly Closed Its Doors Became an Unlikely Home for {w}
+Q: “We stopped counting {chairs|heads|programmes} and started learning names. That is when {w} came.”
+Q: “I had heard about {w} all my life. That night I saw it in my {brother|father|neighbour}’s face.”
+Q: “If {w} [means|mean] anything, it means there is room at this table for you.”
+Q: “Nobody here is trying to be famous. We are praying for {w} and {stacking chairs|making tea|sweeping up}.”
+Q: “My {grandmother|grandfather|aunt} prayed for {w} in this very room. I only wish she could see it.”
+B: By the time the {last song|final prayer} ended people were still coming forward, and the word on everyone’s lips was {w}.
+B: She folded the list of names back into her Bible and said she had been praying for {w} since {the spring|last winter}.
+B: The older members call it an answer to prayer. The younger ones simply call it {w}.
+B: There were no posters and no programme, only an open door and a quiet expectation of {w}.
+B: He was baptised on a cold morning with his whole family watching, and somebody at the back whispered, this is {w}.
+B: A church does not manufacture {w}. It prays, it loves its neighbours, and it keeps the lights on.
+B: What began as a prayer for one {friend|classmate|neighbour} has become a prayer for {w} across the whole city.
+B: Ask anyone here about {w} and they will not show you a chart. They will introduce you to a person.
+B: They sang until the caretaker came with his keys, and then they stood in the car park talking about {w}.
+D: Behind every changed life is someone who kept praying, kept loving and kept inviting.
+D: Ordinary people are opening their homes to those still searching for Jesus.
+D: A small congregation finds that the good news travels best over a shared meal.
+D: No one is too far away, and no story is too tangled for grace.
+D: How a weekly prayer meeting became the heart of a neighbourhood.
+D: The invitation is simple: come as you are, and bring a friend.
+D: Generations are praying side by side for sons and daughters to come home.
+D: They expected a quiet Sunday. What they got was a full house.
+D: A reflection on patience, prayer and the God who makes things new.
+D: For the volunteers, the best part is still the moment somebody says yes.
+P: The doors opened at six and by half past there was nowhere left to sit. Teenagers gave up their seats to grandparents. Somebody propped the side door open so that people on the grass could hear. Nobody had planned for this many, and nobody seemed to mind. They had been praying for these people for a long time, most of them by name.
+P: She still keeps the notebook. The first page is dated in blue ink and holds eleven names: two cousins, a neighbour, the man from the corner shop. Beside seven of them there is now a small tick. She does not call it a success story. She says she is simply turning the pages and thanking God for each one.
+P: Ask him what changed and he looks at his hands for a while. Then he talks about a friend who kept calling, a meal he almost did not go to, and a prayer he prayed in the car because he did not want anyone to hear. He says he has never felt so forgiven. He says he wishes he had come sooner.
+P: There is nothing remarkable about the room. It has a low ceiling, a kettle and a stack of plastic chairs. Every Thursday morning a few people meet here to pray for the streets around them. They pray for schools and shift workers and families under strain, and then they go out and knock on a door or two.
+P: The baptism pool was borrowed and took most of the afternoon to fill. When the first of them came up out of the water the cheer could be heard across the car park. A little girl asked her father if she could be next. He told her he had been wondering about the very same thing himself.
+P: Leaders here are careful not to make too much of themselves. They would rather talk about the woman who organises the meals, or the students who walk people home, or the quiet man who arrives an hour early to pray over every row. The story, they say, belongs to Jesus and to the people he is bringing home.
+P: What happens on Monday matters as much as Sunday, according to those who have been here longest. New believers are given a phone number, a Bible and an invitation to dinner. Nobody is expected to have it all worked out. Growing takes time, and there is always somebody willing to walk alongside.
+== easter
+N: Bells Ring Across the {City|Valley|Harbour} at Dawn: ‘{w}’
+N: ‘{w}’: {Crowds Gather|Families Gather|Choirs Gather} Before Sunrise to Say It Together
+N: Churches Fill for Easter Morning as Thousands Declare ‘{w}’
+N: Sunrise Service Opens with an Old Greeting: ‘{w}’
+N: ‘{w}’ Rings Out from {Hillside|Harbourside|Rooftop} Service on Easter Sunday
+C: {Millbrook|Eastgate|Riverside} Paints ‘{w}’ on Its Oldest Wall
+C: Children Chalk ‘{w}’ on {Every Pavement|the Church Steps|the School Path}
+C: Neighbours Share Breakfast, Hymns and the News: ‘{w}’
+C: One Village, Four Churches, One Banner: ‘{w}’
+H: The {Widow|Carpenter|Night Nurse} Who Whispers ‘{w}’ Every Morning
+H: ‘{w}’: The Words My {Grandfather|Mother|Father} Never Tired of Saying
+H: She Had Stopped Believing. Then a Child Told Her, ‘{w}’
+H: A Hospital Chaplain, an Easter Morning and the Words ‘{w}’
+F: Why the Whole Church Still Answers ‘{w}’
+F: The Stone, the Garden and the Morning They Said ‘{w}’
+F: ‘{w}’: How an Ancient Greeting Still Fills the Room
+F: Before Breakfast, Before Doubt, Someone Ran to Say ‘{w}’
+F: What Changes If It Is True That ‘{w}’
+E: ‘{w}’ Is Not a Slogan. It Is the Whole Story
+E: Say ‘{w}’ and Mean Every Word
+E: If ‘{w}’, Then Hope Has the Last Word
+E: ‘{w}’ and the End of Fear
+K: From the Vestry Window: ‘{w}’
+K: A Short Letter for a Long Weekend: ‘{w}’
+M: ‘{w}’: The Easter Edition
+M: The Garden at First Light. ‘{w}’
+M: Hope, Out Loud: ‘{w}’
+S: {w}
+S: {w} Indeed
+S: Alleluia! {w}!
+S: Good News: {w}
+S: Tell Everyone: {w}
+S: The Tomb Is Empty. {w}.
+S: It Is Morning. {w}.
+S: {w}. Everything Changes.
+L: They Went to the Garden with Spices and Sorrow and Came Back Running with the News: ‘{w}’
+L: In {Cathedrals, Car Parks and Kitchens|School Halls, Chapels and Living Rooms}, the Same Words Are Spoken This Morning: ‘{w}’
+L: Long After the Lilies Are Gone, the Church Will Still Be Saying ‘{w}’
+Q: “I have said it every Easter since I was {four|six|seven}. {w}. It has never once felt old.”
+Q: “When you have stood beside a grave, you do not say it lightly. {w}. It is everything.”
+Q: “We could have written a longer sermon. In the end we just said it together: {w}.”
+Q: “My {son|daughter|neighbour} asked me what Easter is about. I said, {w}, and the rest is thank you.”
+B: The sun came over the {hill|water|rooftops} and somebody at the front said it first, quietly: {w}.
+B: The lights went up, the organ started, and a whole room of people found their voices: {w}.
+B: The women had come early, expecting nothing. They left with the best news in the world: {w}.
+B: An old man at the end of the row did not sing. He closed his eyes and said it to himself: {w}.
+B: They wrote it on the noticeboard in letters a foot high so the early buses could read it: {w}.
+B: It is the shortest sermon she has ever preached, and she says it is the only one that matters: {w}.
+B: Friday had been silent. Saturday had been long. Then Sunday came, and with it the news: {w}.
+B: Someone called it across the car park, and from every side the answer came back: {w}.
+B: On a card tucked into the flowers, in a child’s careful handwriting, were the words {w}.
+D: From hillsides to hospital chapels, Easter morning begins with the same good news.
+D: The stone was rolled away. Two thousand years later, people are still running to tell someone.
+D: Families gathered in the half light to sing, to pray and to watch the sun come up.
+D: Why a handful of words can still stop a crowded room.
+D: Hope that has been through the grave is a different kind of hope.
+D: For many, it is the first time back in church for years.
+D: A morning of music, breakfast and an open invitation to meet Jesus.
+D: Grief had the weekend. It did not have the last word.
+P: It was still dark when the first cars turned in. People stood in coats and blankets, passing flasks along the row, and waited for the edge of the hill to turn gold. Nobody gave a signal. The singing simply began, a few voices and then all of them, as the light reached the wooden cross at the top of the field.
+P: The accounts agree about the morning. The women came first, carrying spices, worried about the stone. They found it moved and the tomb empty. What they felt, we are told, was fear and great joy at the same time, and then they ran. Good news has always been better at running than at standing still.
+P: Inside, the lilies had been arranged in jam jars because the vases had gone missing. It suited the day. Children were given bells and told to ring them whenever they heard the word alleluia, which was a decision the organist may live to regret. By the final hymn even the grown-ups were asking for one.
+P: Easter does not ask anyone to pretend that Friday did not happen. It looks straight at the cross. It remembers the darkness and the silence that followed. Then it says that love went into the grave and came out again, and that nothing we are afraid of will ever be stronger than that.
+P: The chaplain says she keeps the service short on the wards. There is a reading, a prayer and a hymn for those who want one. Last year a man who had not spoken all week joined in with the last line. The nurses stopped what they were doing. Nobody has forgotten it, least of all him.
+P: Afterwards there was breakfast for everyone: eggs, warm rolls, and a pot of tea the size of a bucket. People who had arrived alone were not alone by the time the washing-up was done. A family new to the area said they had only come to see the sunrise. They stayed until noon.
+== farming
+N: {Growers|Farmers|Families} Race the Rain to Bring In the {w}
+N: Early {w} Under Way as {Warm Nights|Clear Skies|Dry Winds} Settle Over the Valley
+N: Good Rain, Good Soil and a Hopeful {w}
+N: {Combines|Trucks|Tractors} Roll Before Dawn as {w} [Begins|Begin]
+N: {Grain|Apple|Vineyard} Country Counts Down to {w}
+N: Silos Swept and Ready for a Big {w}
+C: Whole {Village|District|School} Turns Out to Help with the {w}
+C: {w} Supper Returns to the {Showgrounds|Village Hall|Old Woolshed}
+C: Neighbours Lend {Trucks|Hands|Headlights} to Finish a Family’s {w}
+C: {w} Fair Brings Pumpkins, Pies and a Very Large Marrow
+H: At Eighty-One, He Still Drives the First Load of {w}
+H: Her First {w}: A City Teacher Learns the Land
+H: Three Generations, One {Header|Orchard|Paddock}, Another {w}
+H: The Cook Who Feeds the {w} Crew
+F: What the Soil Remembers Between One {w} and the Next
+F: Inside the {Longest|Busiest} Week of {w}
+F: Night Shift in the Wheat: A {w} Diary
+F: The Seed Keepers Planning a Better {w}
+F: Reading the Sky in the Last Days Before {w}
+E: A Fair Price for a Hard-Won {w}
+E: Every {w} Starts with Someone Willing to Wait
+E: Look After the Soil and the {w} Will Follow
+K: Over the Fence: Small Talk and {w}
+K: From the Tractor Seat, Thoughts on {w}
+M: The {w} Table
+M: Bread, Salt and {w}
+M: Golden Hour: Pictures from the {w}
+M: From Paddock to Plate, a {w} Story
+S: {w} Time
+S: Bring In the {w}
+S: A Good Year for {w}
+S: First Light, First {w}
+S: Dust, Diesel and {w}
+S: Home for {w}
+S: Boots On. {w} [Is|Are] Ready.
+L: The Forecast Said Friday, the Barley Said Wednesday, and So the {w} Began in the Dark
+L: They Planted in the Dust, Prayed for Rain and Waited All Winter for This {w}
+L: With One Working Header and Six Good Neighbours, a Family Finishes Its {w}
+Q: “You never really relax until the {w} is in the shed and the gate is shut.”
+Q: “My {father|grandfather|uncle} taught me to walk the rows before {w}. The crop will tell you, he said, if you listen.”
+Q: “We had soup on the tailgate at midnight. That is what I will remember about this {w}.”
+Q: “A good {w} is luck, weather and a lot of early mornings.”
+B: The paddock had turned the colour of toast, and everyone agreed it was time for the {w}.
+B: By {nine|ten} at night the headlights were still moving slowly up and down, bringing in the {w}.
+B: She rubbed an ear of wheat between her palms, blew away the husk and said the {w} could start tomorrow.
+B: The school closes early in the week of {w}, because half the class is needed at home.
+B: Nobody in the district talks about anything but the {w}, unless it is about the rain.
+B: He keeps a notebook in the ute with the date of every {w} since he took over the farm.
+B: The kitchen table disappears under pies and lunchboxes for as long as the {w} lasts.
+B: When the last trailer pulled away the family stood at the gate and looked back at the {w}.
+B: A {w} is measured in tonnes, but it is remembered in people.
+D: Months of watching the sky come down to a few long days and very short nights.
+D: Good soil is slow work, and the families here would not have it any other way.
+D: The crew eats at midnight, sleeps at two and starts again with the birds.
+D: From seed to shed, a season told by the people who worked it.
+D: Older hands say they have not seen the paddocks look this good in years.
+D: Sandwiches, spare parts and advice are all arriving by the truckload.
+D: A look at the quiet planning behind the busiest weeks of the year.
+D: What happens on the farm after everyone else has gone to bed.
+P: The crop is ready when it is ready, and it does not much care what the calendar says. She walks out each evening with the dog, pulls a few heads and bites a grain between her teeth. If it cracks clean, they will start. If not, she will go back inside, put the kettle on and check the forecast one more time.
+P: There is a rhythm to it once the machines get going. One driver peels away as the next pulls in beside the header, and the grain pours across in a long gold rope. Nobody says much on the radio. They have worked together for enough years to know where the soft ground is and who will need a break first.
+P: The soil here is dark and heavy and has to be treated with respect. They stopped ploughing it so hard some years ago, and began leaving the stubble to hold the moisture. It looked untidy at first. Now there are worms again, and the lower field that always flooded drains within a day.
+P: Lunch arrives on the back of the ute: cold meat, pickles, a fruit cake wrapped in a tea towel. For twenty minutes the engines are off and the paddock is quiet enough to hear the larks. Somebody asks about the football. Somebody else falls asleep against a tyre with a sandwich still in one hand.
+P: At the packing shed the first apples come down the belt still cold from the night. A dozen people stand along each side, turning, checking, lifting out the ones with a bruise. The seconds will go for juice. The best will be on a kitchen table in the city by Thursday, with nobody any the wiser about how early it all began.
+P: He learned to drive on this track, sitting on a cushion with his grandfather working the pedals. The old tractor is still in the shed and still starts on the third try. He keeps it for the children, he says, although it has been noticed that he is usually the one out there polishing it.
+== business
+N: {Founders|Small Firms|Local Makers} Find {w} in a {Crowded|Quiet|Cautious} Market
+N: {w} [Builds|Build] as {Regional|Family-Run|Independent} Firms Start Hiring Again
+N: Start-Up {Row|Quarter|District} Hums with New {w}
+N: Orders Up, Costs Steady, {w} on the Factory Floor
+N: Investors Look Past the Hype for Real {w}
+N: Old Mill Reopens as a Workshop for {w}
+C: Main Street Traders Share the Secret of Their {w}
+C: Apprentices Bring Fresh {w} to a {Forty|Sixty}-Year-Old Workshop
+C: Library Basement Becomes a Home for {w}
+H: She Sold Her Car to Fund an Idea. Then Came the {w}
+H: The {Baker|Welder|Bookkeeper} Who Taught a Tech Team About {w}
+H: Two Sisters, One Spare Room and a Lot of {w}
+H: He Was Told It Would Never Scale. {w} Had Other Plans
+F: Inside the Weekly Meeting That Protects {w}
+F: What Good Teams Do When the {w} [Slows|Slow]
+F: The First Hundred Customers and the Search for {w}
+F: Anatomy of a Turnaround: How a Tired Brand Found {w}
+F: Small Bets, Short Meetings, Steady {w}
+F: The Prototype, the Pivot and the {w}
+E: {w} Is Earned Before It Is Announced
+E: Stop Chasing Growth. Start Guarding {w}
+E: The Case for Doing Less and Keeping Your {w}
+E: You Cannot Borrow {w}
+K: Margin Notes: {w} and Other Things That Do Not Fit in a Spreadsheet
+K: The Friday Memo: Where Did the {w} Go?
+K: Desk Lunch: Five Honest Minutes on {w}
+M: The {w} Issue
+M: Makers, Movers and {w}
+M: Built Slowly: A Portrait of {w}
+M: The Long Game and the Quiet Power of {w}
+S: {w}, Made Here
+S: Keep the {w}
+S: {w} Over Noise
+S: Now for the {w}
+S: Back in Business, with {w}
+S: Ship It. Learn. {w}.
+S: Next Quarter: {w}
+L: They Cut the Product Line in Half, Called Every Customer Back and Found the {w} They Had Lost
+L: The Plan Had Forty Pages and Nobody Read It. Then One Good Question Gave the Team Its {w}
+L: How a Company with No Office, No Slogan and Nine Employees Built Quiet, Stubborn {w}
+Q: “We did not have a bigger budget. We had a shorter list, and that gave us {w}.”
+Q: “{w} is what is left when the launch party is over and people still show up on Monday.”
+Q: “Every {customer|supplier|apprentice} we listened to handed us a little more {w}.”
+Q: “I used to think {w} was speed. Now I think it is direction.”
+B: The team moved its desks closer together, cancelled two meetings and waited to see what it did for {w}.
+B: By the {third|second} month the phones were ringing on their own, and somebody wrote {w} on the whiteboard.
+B: Growth can be bought for a while. {w} has to be built, usually by people who answer their own email.
+B: She keeps the first invoice framed above the kettle, as a reminder of where the {w} started.
+B: What surprised them was not the size of the order but the {w} that followed it.
+B: Ask the workshop floor about {w} and they will talk about trust, timing and sharp tools.
+B: The idea was good. The {w} came from fixing the small things that annoyed people every day.
+B: There is a point in every new company when effort turns into {w}, and nobody can tell you the date.
+B: They launched on a wet Tuesday with very little noise and more {w} than anyone had expected.
+D: A closer look at the unglamorous habits that keep good companies moving.
+D: The product changed three times. The promise to customers did not.
+D: Lessons in patience from a founder who refuses to hurry.
+D: Why the best ideas in the building often come from the loading dock.
+D: How a small team learned to say no, and what happened when it did.
+D: Early numbers are encouraging. The mood on the floor is better still.
+D: From a borrowed bench to a full order book in a little under two years.
+D: What changes when the people closest to the work are asked to lead it.
+P: The whiteboard has not been cleaned since spring. It holds a list of everything the team decided not to do, and new starters are walked past it on their first morning. There are some good ideas up there, the founder admits. Leaving them alone was the hardest decision of the year, and the one that made the rest possible.
+P: They rang every customer who had left. It took three weeks and a great deal of tea. Most people were kind about it, and several were surprisingly specific. By the end there was a single page of notes, and the new version was built from that page and very little else. The first people they sent it to were the ones who had complained.
+P: The workshop smells of cut timber and coffee. Orders are clipped to a wire above the bench in the sequence they arrived, and anyone can stop the line if something is not right. It happens about twice a week. Each time the fix is written on a card, and the cards have become the nearest thing they have to a manual.
+P: Money helps, of course. But the people who have done this before talk about other things first: a supplier who takes your call, a colleague who tells you the truth, a customer patient enough to try the second version. Those are hard to put in a pitch deck. They are also the reasons the lights are still on.
+P: On Fridays the whole company eats together at two trestle tables. There is one rule, which is that everyone has to describe something that did not work. It started as a joke. It has since saved them, by their own estimate, from at least three expensive mistakes and one truly terrible name.
+P: The second site opened without a ribbon. There was a delivery due, and the forklift driver was already waiting. Someone took a photograph on a phone, slightly out of focus, and it now hangs in the hallway. You can just make out the sign, still wrapped in plastic, and nine people who look very tired and very pleased.
+== personal
+N: {Walking Groups|Night Classes|Evening Choirs} Offer a First Step Towards {w}
+N: Course Helps {Hundreds|Newcomers|Young People} Find {w} After a Hard Year
+N: {Community Garden|Boxing Gym|Repair Shop} Becomes an Unlikely Place of {w}
+C: The {Wednesday|Saturday} Table Where Strangers Talk About {w}
+C: {Swimmers|Runners|Knitters} Meet at Dawn to Practise {w}
+C: Old Friends, New Starts and a Town That Believes in {w}
+H: She Packed One Bag and Chose {w}
+H: ‘I Was Forty-Six When I Learned What {w} Meant’
+H: The Letter He Wrote to Himself About {w}
+H: Sober, Steady and Learning to Trust {w}
+H: He Could Not Read. Now He Writes About {w}
+H: After the Long Winter, a Mother Finds {w}
+H: The {Runner|Dancer|Climber} Who Started Again with {w}
+F: What {w} Feels Like the Morning After You Choose It
+F: The Slow, Unphotographed Work of {w}
+F: Letting Go of the Old Story to Make Room for {w}
+F: {w}, One Honest Conversation at a Time
+F: Beginning Again: Notes on {w} After Loss
+F: Small Brave Things and the Shape of {w}
+E: {w} Is Not the Same as Having It All Together
+E: Nobody Finds {w} Alone
+E: You Are Allowed to Want {w}
+E: Ask for Help. It Is a Door to {w}
+K: Dear Younger Me, About {w}
+K: Notes on {w} from the Slow Lane
+K: The Kitchen Window: Thinking About {w}
+M: Portraits of {w}
+M: The Courage to Choose {w}
+M: Everyday Lives, Extraordinary {w}
+M: A Quiet Kind of {w}
+S: {w}, at Last
+S: Choose {w}
+S: This Is What {w} Looks Like
+S: Louder Than Fear: {w}
+S: Day One of {w}
+S: Breathe In. {w}.
+S: Still Standing. Still {w}.
+L: She Spent Years Apologising for Taking Up Space, and Then One Ordinary Morning She Chose {w}
+L: He Thought the Hardest Part Was Leaving. It Turned Out to Be Learning to Live with {w}
+L: They Met in a Waiting Room, Swapped Numbers and Helped Each Other Back to {w}
+Q: “I kept waiting for someone to give me permission. {w} started when I stopped waiting.”
+Q: “{w} was not a big moment. It was a hundred small ones I nearly missed.”
+Q: “I am not who I was {last spring|two years ago|back then}. I am not finished either. That is {w}.”
+Q: “The first time I laughed again, my {sister|son|friend} cried. We both knew it was {w}.”
+B: She put the keys on the table, opened every window in the house and thought, so this is {w}.
+B: There was no crowd and no finish line, only a quiet street and the first real taste of {w}.
+B: He still has hard days. He has simply stopped mistaking them for the end of {w}.
+B: The counsellor asked what he wanted, and after a long time he said it out loud: {w}.
+B: It took {two|three} years, four good friends and a great many cups of tea to get to {w}.
+B: You do not have to run towards {w}. Some of the bravest people here arrived at walking pace.
+B: They call the group by a different name, but everyone who comes knows it is about {w}.
+B: On the inside cover of the notebook she has written one word, underlined twice: {w}.
+B: What nobody tells you about {w} is how ordinary it feels, and how much you want to keep it.
+D: The first step was small enough to miss, and it changed everything that came after.
+D: Four people talk about the day they decided to begin again.
+D: Healing rarely moves in a straight line. These are stories from the bends in the road.
+D: It began with an honest sentence, spoken to one trusted friend.
+D: Why asking for help may be the strongest thing you do this year.
+D: What a year of early mornings taught one woman about herself.
+D: She does not call it a comeback. She calls it Tuesday.
+D: On patience, setbacks and being kinder to the person in the mirror.
+P: For a long time she measured the days by what she had managed to avoid. Then a friend gave her a cheap notebook and told her to write down one good thing before bed. The first entries are very short. Sunshine. Soup. By the end of the second month they run to a page, and she has had to buy another book.
+P: The group meets above a hardware shop, up a narrow flight of stairs that creak. There is a circle of chairs and a tin of biscuits, and nobody has to speak. Most people do, eventually. What they say stays in the room, but the laughter does not, and customers downstairs have started asking what goes on up there.
+P: He laced up a pair of borrowed shoes and got as far as the second lamp post. The next day he reached the third. It would make a better story, he says, if there were a marathon at the end of it. There is not. There is a man who walks his daughter to school every morning and is not out of breath.
+P: Change is seldom as tidy as the photographs suggest. There are weeks that go backwards. There are phone calls that go unanswered and plans that have to be made again from the beginning. Ask those who have come through it, though, and they will tell you the same thing. Keep the appointment. Answer the door. Eat something.
+P: It was her brother who noticed first. You are humming, he said, and she realised that she was. She had been washing up, thinking of nothing in particular, and there it was, a tune she had not thought about since school. They stood in the kitchen and looked at each other, and neither of them wanted to say anything in case it stopped.
+P: The letter took four attempts. In the end it was only a few lines long, and he read it aloud to the dog before he posted it. He did not expect a reply. What he got was a knock at the door on Saturday morning, a bag of oranges, and a conversation that both of them had been putting off for eleven years.
+== general
+N: {Town|City|Coast} Wakes Up to {w}
+N: {Crowds|Families|Neighbours} Turn Out for {w}
+N: Talk of {w} Spreads from {Market Square|Station Road|the Harbour} to the Hills
+N: {w} [Takes|Take] the Front Page
+C: A {Village|Street|Suburb} That Knows the Value of {w}
+C: Local Hall Opens Its Doors to {w}
+C: {Friday|Sunday} Belongs to {w} in {Millbrook|Eastgate|Riverside}
+H: The Stranger Who Taught Her About {w}
+H: A {Postman|Teacher|Tailor}, a Notebook and a Life of {w}
+H: ‘I Did Not Go Looking for {w}’
+F: Where {w} [Comes|Come] From
+F: The Long Road to {w}
+F: A Week in the Company of {w}
+F: The Many Lives of {w}
+E: In Defence of {w}
+E: The Trouble with Ignoring {w}
+E: Let Us Speak Plainly About {w}
+K: A Few Words on {w} Before the Kettle Boils
+K: Overheard on the {Early Train|Number Nine Bus}: {w}
+M: The {w} Issue
+M: In Praise of {w}
+M: Twelve Pictures of {w}
+S: This Is {w}
+S: {w}, Again
+S: Make Way for {w}
+S: Simply {w}
+S: And Then, {w}
+S: {w}. That Is the Story.
+L: Everyone Had a Theory About {w}, and for Once Everyone Was Partly Right
+L: The Rain Stopped, the Shutters Went Up, and the Whole Street Came Out for {w}
+Q: “Ask me again in ten years. I will still say {w}.”
+Q: “You can argue with a lot of things. You cannot argue with {w}.”
+B: Somewhere between the opening line and the second cup of tea, {w} began to matter.
+B: The editor circled {w} in red pencil and wrote beside it, start here.
+B: It is easy to walk past {w} without noticing. Most of us have done it for years.
+B: In the end they took everything else away, and what remained was {w}.
+D: A patient look at something most of us hurry past.
+D: From the first line to the last, a study in saying exactly what you mean.
+D: The story is simple. Telling it well takes a little longer.
+D: Readers are invited to slow down and look again.
+== clause
+N: ‘{w}’: {Crowd|City|Town} Takes Up the Call
+N: Banner Reading ‘{w}’ Goes Up Over {Market Square|Station Road|the Harbour}
+N: ‘{w}’, They Said, and the {Whole Street|Whole Room|Stadium} Answered
+C: {Schoolchildren|Neighbours|Volunteers} Paint ‘{w}’ on the Old Mill Wall
+C: ‘{w}’ Becomes a {Town|Family|Team} Motto
+H: The Note in Her Pocket Said ‘{w}’
+H: ‘{w}’: Words That Carried a {Family|Team|Father} Through the Winter
+H: He Wrote ‘{w}’ on the Kitchen Wall and Never Painted Over It
+F: The Story Behind the Words ‘{w}’
+F: Why People Keep Saying ‘{w}’
+F: ‘{w}’, from a Whisper to a Chorus
+E: ‘{w}’ Deserves to Be Said Out Loud
+E: Do Not Just Say ‘{w}’. Live It
+K: On Hearing ‘{w}’ for the First Time
+M: ‘{w}’: A Portrait
+M: Say It Together: ‘{w}’
+S: {w}
+S: Tell Everyone: {w}
+S: It Is True. {w}.
+S: Louder: {w}
+S: Now and Always: {w}
+L: They Printed It on Posters, Sang It on Buses and Wrote It in Chalk: ‘{w}’
+L: When the Lights Came Back On, the First Thing Anyone Said Was ‘{w}’
+Q: “I have it written above my desk. {w}. Some mornings it is all I need to read.”
+Q: “Somebody had to say it first, so I did. {w}.”
+B: The room went quiet, and from the back row came the words everyone had been waiting for: {w}.
+B: She underlined the sentence twice and pinned it above the sink: {w}.
+B: It was written on the back of an old envelope, in pencil, in capital letters: {w}.
+B: They had forgotten most of the speech by morning, but nobody forgot the last line: {w}.
+B: He said it so softly that they had to ask him to repeat it, and he did: {w}.
+B: The poster has only a few words on it, and they are the right ones: {w}.
+== faith
+N: {Midweek|Sunday Evening|Lunchtime} Service Moves to Bigger Hall as {w} [Gathers|Gather] Pace
+N: {Dockside|Hillside|Inner-City} Chapel Reopens with a Prayer for {w}
+N: Mission Team Heads {North|Inland|to the Coast} with One Hope: {w}
+N: Choir of {Eighty|Sixty|Two Hundred} Sings In a New Season of {w}
+C: Free Breakfast, Open Bibles and a Little {w} on {Station|Mill|Harbour} Road
+C: Bring a Plate, Bring a Friend: {w} Supper This {Friday|Saturday}
+C: Three Languages, One Congregation, One {w}
+C: Grandmothers’ Prayer Circle Marks {Forty|Thirty} Years of Asking for {w}
+H: The {Doubter|Plumber|Drummer} Who Stayed for {w}
+H: Two Brothers Had Not Spoken in Years. Then Came {w}
+H: ‘Somebody Saved Me a Seat’: A Story of {w}
+H: She Opened a Borrowed Bible and Found {w}
+F: Where the {Shy|Weary|Curious} Find a Place in {w}
+F: Letters from the First Days of {w}
+F: Before the Music, Before the Crowds, There Was {w}
+F: The Welcome Desk, the Car Park and Other Front Lines of {w}
+F: A Year Inside a Church Expecting {w}
+E: Make Room at the Table for {w}
+E: {w} [Begins|Begin] When We Learn a Neighbour’s Name
+E: Less Noise, More Prayer, More {w}
+E: {w} Without Love Is Only an Event
+K: What My {Children|Neighbours} Asked Me About {w}
+K: Under the Church Clock, Waiting for {w}
+M: Faces of {w}
+M: Songs for a Season of {w}
+M: The Long Table: Food, Faith and {w}
+S: Pray. Go. {w}.
+S: Sent into {w}
+S: Heaven Sings over {w}
+S: Every Name Matters in {w}
+S: Open Doors, Open Hearts, {w}
+L: They Had Forty Chairs, a Leaking Roof and a Stubborn Belief in {w}
+L: On the Coldest Night of the Year, the Whole Church Went Outside to Look for {w}
+Q: “We asked God for {w} and he gave us {neighbours|teenagers|people}. It turns out that was the same thing.”
+Q: “I was the last person anyone expected to see here. Maybe that is what {w} [looks|look] like.”
+Q: “You can feel it when you walk in. People are not performing. They are hungry for {w}.”
+B: Somebody had written {w} on the prayer wall in letters small enough to miss, and by summer it was covered in names.
+B: The band had packed up, the lights were half off, and still nobody wanted to go home from {w}.
+B: For {two|three} years they met in a garage and prayed for {w} with the door open so that anyone could come in.
+B: He had driven past the church every day for a decade before he stopped, came in and asked about {w}.
+B: There is a map on the vestry wall with a pin for every family they have prayed for, and across the top it says {w}.
+== farming
+N: Record Crowds Expected for {w} {Market|Festival|Parade}
+N: {Dry Spring|Late Frost|Mild Winter} Shapes This Year’s {w}
+N: Young Growers Bring New Ideas to an Old {w}
+N: {Cherry|Olive|Potato} Growers Report a Generous {w}
+C: Church Bells and Barn Dance to Welcome the {w}
+C: Food Bank Shelves Filled by a {Neighbourhood|School Garden} {w}
+C: {Allotment|Community Garden} Holders Compare Notes on the {w}
+C: Bread for Everyone at the {w} Table
+H: The {Mechanic|Beekeeper|Miller} Nobody Can Do Without at {w}
+H: She Left the Office for the Orchard and Never Missed a {w}
+H: His Father’s Boots, His Own First {w}
+H: A Letter Home from the {w}
+F: Moonlight, Machinery and the {w}
+F: The Science and the Stubbornness Behind a Good {w}
+F: What the Weather Diaries Say About {w}
+F: Old Seeds, New Fields: Rethinking the {w}
+F: Following the {w} from Gate to Kitchen
+E: Thank a Farmer Before You Toast the {w}
+E: The {w} Belongs to Everyone Who Got Up Early
+E: Good Food Begins Long Before {w}
+E: Patience Is the First Tool of {w}
+K: Mud on the Mat: A {w} Column
+K: Notes from the Shed, One Week Before {w}
+K: What the Dog Knows About {w}
+M: Portraits of a {w}
+M: The Colours of {w}
+M: Recipes for the End of {w}
+S: One More Row. One More {w}.
+S: Sun, Soil, {w}
+S: Hands Full of {w}
+S: The {w} Is In
+S: Thankful for the {w}
+S: Slow Food, Good {w}
+L: The Oldest Tree in the Orchard Has Seen {Ninety|Eighty} Summers and Still Gives a Decent {w}
+L: She Can Tell by the Sound of the Wind in the Barley Whether It Is Time for the {w}
+L: It Takes a Village, Two Borrowed Trucks and a Great Deal of Cake to Bring Home a {w}
+Q: “People see the {w}. They do not see the {fences|frosts|repairs}, and that is fine. We do.”
+Q: “My daughter asked if the field gets tired after the {w}. I said yes, so we let it rest.”
+Q: “If you are lucky you get fifty of these in a lifetime. You try to notice every {w}.”
+Q: “It smells like dust and apples. That is {w} to me.”
+B: At the end of the lane there is a table with a tin for coins, and in the week of the {w} it is always full.
+B: The old scales are only brought out once a year, for the first weigh-in of the {w}.
+B: They have a saying here that the best fertiliser is the farmer’s footsteps, and nobody walks more than in the days before {w}.
+B: Children who can barely see over the dashboard will tell you exactly how this {w} compares with the last.
+B: The moon was up, the radio was low, and there were {six|four} rows left of the {w}.
+B: She sends a photograph to her brother in the city every year on the first morning of the {w}.
+B: It rained for an hour in the afternoon, just enough to stop the {w} and start the stories.
+== business
+N: {Harbour|Northern|Southside} Business Park Fills Up on New {w}
+N: Exporters Report Fresh {w} After a Slow {Winter|Spring}
+N: Family Bakery Turns Weekend Queue into Serious {w}
+N: {Robotics|Software|Design} Studio Doubles Its Team on Steady {w}
+N: Shared Workshop Gives Inventors Room for {w}
+C: Market Stall to Main Street: A Local Story of {w}
+C: Mentors Wanted: Young Founders Look for {w}
+C: {Tuesday|Thursday} Breakfast Club Trades Contacts, Coffee and {w}
+H: The Night Shift Idea That Became {w}
+H: She Kept the Receipts, the Rejections and Finally the {w}
+H: A Garage, a Soldering Iron and Twelve Months of {w}
+H: The Quiet Engineer Behind the {w}
+F: How to Keep {w} When the Founder Goes on Holiday
+F: The Meeting Nobody Missed, and the {w} It Made
+F: Why Some Teams Find {w} and Others Only Find Meetings
+F: From Prototype to Payroll on Borrowed Time and {w}
+F: Lessons in {w} from a {Bicycle|Furniture|Ceramics} Factory
+E: Good Hiring Is Slow. {w} Will Forgive You
+E: Measure What Matters, Then Trust the {w}
+E: Customers Can Tell the Difference Between Noise and {w}
+E: Protect the {w}, Not the Plan
+K: The Corner Office, Reconsidered: Notes on {w}
+K: Overheard at the Stand-Up: {w}
+K: Out of Office, Still Thinking About {w}
+M: The New Shape of {w}
+M: Workrooms: Where {w} Is Made
+M: Tools, Trust and {w}
+S: Quietly Building {w}
+S: First Order. Then {w}.
+S: Small Team, Serious {w}
+S: Ideas Need {w}
+S: Start. Stay. {w}.
+S: Built on {w}
+L: Nobody Noticed the New Version, Which Was Exactly the Point, and Then the {w} Began
+L: She Turned Down the Big Contract, Kept Her Best People and Watched the {w} Return
+L: Their First Product Was Late, Their Second Was Wrong, and Their Third Had Real {w}
+Q: “People ask for the secret. We answered the phone. We fixed things. That was the {w}.”
+Q: “The week we stopped copying {competitors|everyone else} was the week we found our {w}.”
+Q: “It took a year to get a little {w} and one careless month to lose it. We remember that.”
+B: The prototype was held together with tape, but anyone who picked it up could feel the {w}.
+B: On the wall there is a chart with no numbers on it, only an arrow and the word {w}.
+B: They lost the pitch, kept the notes, and used every one of them to build {w}.
+B: He says the trick to {w} is boring: do the next useful thing, and tell the truth about it.
+B: The accountant was the first to see it, a small line leaning upwards, and she wrote {w} beside it in pencil.
+B: Nobody was working later. They were simply no longer working against each other, and it felt like {w}.
+== personal
+N: {Library|Leisure Centre|Old Fire Station} Opens Its Doors to People Starting Over with {w}
+N: Volunteers Walk Alongside Neighbours Looking for {w}
+N: {Art|Cooking|Boat-Building} Class Gives {Young Mothers|Older Learners|Newcomers} a Taste of {w}
+N: Helpline Marks Ten Years of Conversations About {w}
+C: One Bench, Two Strangers and a Conversation About {w}
+C: The Allotment Where People Come to Grow {w}
+C: Hundreds of Paper Boats, Each Carrying a Wish for {w}
+H: She Learned to Swim at Sixty and Called It {w}
+H: The Day He Put Down the Bottle and Picked Up {w}
+H: ‘I Finally Told the Truth, and It Felt Like {w}’
+H: From Sofa to Summit: One Woman’s {w}
+H: A Second Chance, a Set of Keys and {w}
+F: The Long Walk Back to {w}
+F: How Forgiveness Opened the Door to {w}
+F: What the Mirror Could Not Tell Her About {w}
+F: Stories of {w} from People Who Nearly Gave Up
+F: The Year Everything Fell Apart and {w} Began
+E: Rest Is Part of {w} Too
+E: {w} Does Not Need an Audience
+E: Say No Once and See What It Does for Your {w}
+E: Let People Change. That Is How {w} Works
+K: On Turning Fifty and Finding {w}
+K: Small Talk, Big Feelings and {w}
+K: A Note on the Fridge About {w}
+M: Before and After Is Not the Whole Story of {w}
+M: Slow Mornings, Clear Minds, {w}
+M: Letters to {w}
+M: The Beautiful Middle: Living Towards {w}
+S: Begin with {w}
+S: Free to Begin Again: {w}
+S: {w} Looks Good on You
+S: Stronger, Softer, {w}
+S: Walk Towards {w}
+S: Not Perfect. {w}.
+L: He Deleted the Number, Laced His Boots and Walked Until the Day Felt Something Like {w}
+L: They Told Her to Be Realistic, So She Became Patient Instead and Found {w}
+L: Nobody Clapped When She Did It, but She Will Never Forget Her First Hour of {w}
+Q: “I used to think {w} was for {other people|braver people|lucky people}. It was for me the whole time.”
+Q: “Some days {w} is climbing a mountain. Some days it is answering the phone.”
+Q: “My past still has my old address. I do not live there any more. That is {w}.”
+B: The first night in the new flat there was no furniture, only a lamp, a sleeping bag and {w}.
+B: They planted a tree for everyone who finished the course, and the little wood has become a picture of {w}.
+B: He says the apology was the hardest thing he ever wrote, and that {w} arrived in the same envelope.
+B: In the photograph she is laughing with her eyes shut, and on the back someone has written {w}.
+B: You could hear it in her voice before she knew it herself, something lighter, something like {w}.
+B: The bus was late, the shoes hurt, and it was still the best morning of his life, because it was the first of {w}.
+== general
+N: {Early Risers|Regulars|Visitors} Queue Round the Corner for {w}
+N: {w} [Returns|Return] to {Market Square|the Old Quarter|Station Road} This Weekend
+N: Quiet Town Finds Its Voice in {w}
+N: Readers Have Their Say on {w}
+C: Neighbours Swap Recipes, Ladders and Stories of {w}
+C: A Corner Shop, a Kettle and a Lot of {w}
+C: The Noticeboard That Started All the Talk About {w}
+H: The {Baker|Librarian|Gardener} Who Never Stopped Believing in {w}
+H: She Kept a Drawer Full of {w}
+H: Twenty Letters, One Reply and {w}
+F: The Secret History of {w}
+F: A Beginner’s Guide to {w}
+F: How {w} Got Under Our Skin
+F: Behind the Counter, Beneath the Noise, {w}
+F: The Small Details That Make {w}
+E: Do Not Rush {w}
+E: Why {w} Still Matters on an Ordinary {Monday|Wednesday}
+E: Give {w} a Little More Room
+K: Diary of a {Week|Weekend} Spent on {w}
+K: The Back Page: One Last Word on {w}
+M: The Art of {w}
+M: A Portrait of {w} in Four Seasons
+M: Objects, Places, People, {w}
+S: Now Showing: {w}
+S: Fresh Today: {w}
+S: Hello, {w}
+S: Nothing Quite Like {w}
+S: Worth the Wait: {w}
+L: It Was Only Meant to Last an Afternoon, but Nobody Wanted to Go Home from {w}
+L: Three Friends, One Bad Map and an Unforgettable Day of {w}
+Q: “I went out for {milk|a walk|the paper} and came back talking about {w}.”
+Q: “There is a right way to do {w}, and there is the way my aunt does it. Hers is better.”
+Q: “I thought I knew all about {w}. Then I slowed down.”
+B: The shutters went up at seven, and by a quarter past the whole street was talking about {w}.
+B: Someone had chalked {w} on the pavement, and people kept stepping carefully around it.
+B: Ask ten people about {w} and you will hear ten stories, each of them true to the teller.
+B: They saved the last table by the window for anyone who had come a long way for {w}.
+B: It took her an hour to explain {w} and about a minute to show it.
+== easter
+N: {Fishing Boats|Church Towers|Hilltop Beacons} Light Up Before Dawn to Announce ‘{w}’
+N: ‘{w}’, Sing Three Hundred Voices as the Sun Clears the {Harbour|Hills|Rooftops}
+N: {Hospital|Prison|Railway} Chaplains Carry the Easter News: ‘{w}’
+N: City Square Falls Silent, Then Answers ‘{w}’
+C: ‘{w}’ Reads the Sign Outside the {Bakery|Barber|Fire Station} This Morning
+C: Hot Cross Buns, Brass Band and a Banner That Says ‘{w}’
+C: The Whole {Street|Village|School} Learns to Say ‘{w}’ in {Nine|Six|Twelve} Languages
+H: The Last Words in Her Diary: ‘{w}’
+H: He Came for the Free Breakfast and Left Saying ‘{w}’
+H: A Soldier’s Bible, One Line Underlined: ‘{w}’
+H: The {Gardener|Stonemason|Organist} Who Carved ‘{w}’ Above His Door
+F: A Borrowed Tomb, an Open Door and the Words ‘{w}’
+F: From Sorrow to Singing: The Morning of ‘{w}’
+F: Follow the Footsteps of the First People to Say ‘{w}’
+F: Grief Had Two Days. Then Came the Words ‘{w}’
+E: Friday Was Not the End. ‘{w}’
+E: Let the Bells Say It Plainly: ‘{w}’
+E: ‘{w}’ Is News Before It Is Advice
+E: What Doubters Hear When We Say ‘{w}’
+K: Lilies on the Windowsill, ‘{w}’ on My Lips
+K: Sunday’s Child: What I Learned from Saying ‘{w}’
+M: Light, Linen, Morning Air: ‘{w}’
+M: Songs of the Third Day: ‘{w}’
+M: An Empty Tomb, a Full Heart: ‘{w}’
+S: Ring the Bells: {w}
+S: Come and See. {w}.
+S: Love Won. {w}.
+S: Today, Tomorrow, Always: {w}
+S: Hope Lives. {w}.
+S: Stone Rolled Away. {w}.
+S: Shout It: {w}
+L: She Mistook Him for the Gardener Until He Said Her Name, and Then She Ran to Tell the Others, ‘{w}’
+L: Every Year the Same Hill, the Same Cold Hands Round the Same Flask, and the Same Glad Words: ‘{w}’
+L: The Guards Had Gone, the Stone Had Moved, and Nothing Would Ever Be the Same: ‘{w}’
+Q: “My {father|mother|teacher} could hardly say it without smiling. {w}. I have believed it ever since.”
+Q: “I do not have a clever answer to grief. I have three days, an empty tomb and this: {w}.”
+Q: “They ask why we sing so loudly. {w}. That is why.”
+Q: “It is the first thing I say when I wake on Easter Day, before coffee, before anything. {w}.”
+B: The candle was passed from hand to hand until the whole church was lit, and the reader said, {w}.
+B: Somebody had propped the great doors open, and the words carried right down the high street: {w}.
+B: She wrote it on a postcard to her sister, underlined it, and added no other news: {w}.
+B: The stone was heavy, the morning was cold, and none of that mattered once they heard it: {w}.
+B: He has said it at {bedsides|gravesides}, at bus stops and at breakfast, and he means it every time: {w}.
+B: They had locked the doors out of fear. Then someone came running up the stairs with the news: {w}.
+B: On the third day the whole story turned around, and it has been told in the same few words ever since: {w}.
+B: The littlest one had been practising all week, and when her moment came she shouted it: {w}!
+== clause
+N: Choir Closes the Night with ‘{w}’ and Nobody Sits Down
+N: ‘{w}’ Lights Up the {Bridge|Town Hall|Water Tower}
+N: {Thousands|Families|Students} March Home Singing ‘{w}’
+N: Morning Paper Clears Its Front Page: ‘{w}’
+C: {Bakery|Barbershop|Library} Window Carries a Simple Message: ‘{w}’
+C: The Mural That Says ‘{w}’ Gets a Fresh Coat of Paint
+C: ‘{w}’ Written in {Flowers|Lanterns|Pebbles} on the Riverbank
+H: She Said ‘{w}’, and Meant It for the First Time
+H: Three Generations, One Saying: ‘{w}’
+H: The Stranger Who Left a Card Reading ‘{w}’
+F: Where the Words ‘{w}’ Came From
+F: A Short History of Saying ‘{w}’
+F: What Happens to a Room When Someone Says ‘{w}’
+E: The Case for Saying ‘{w}’ More Often
+E: ‘{w}’ Is a Promise, Not a Poster
+K: Scribbled in the Margin: ‘{w}’
+K: Things I Tell My Children: ‘{w}’
+M: The Words Issue: ‘{w}’
+M: In Big Letters: ‘{w}’
+S: Say It Again: {w}
+S: Front Page: {w}
+S: Remember This: {w}
+S: No Small Print. {w}.
+S: Good Morning. {w}.
+L: It Was Not in the Script, but the Moment She Said ‘{w}’ the Whole Audience Stood Up
+Q: “I have forgotten the rest of the letter. I never forgot that line. {w}.”
+Q: “We put it on the T-shirts as a joke. Then we started to believe it. {w}.”
+Q: “My {coach|grandfather|choir leader} used to end every phone call the same way. {w}.”
+B: The old record crackled, the needle settled, and out came the line they all knew: {w}.
+B: You can still make it out on the brickwork if the light is right: {w}.
+B: The speech ran to nine pages, and the only part anyone quotes is the end: {w}.
+B: He taught the class one sentence that year and made sure they could all spell it: {w}.
