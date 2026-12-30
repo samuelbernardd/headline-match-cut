@@ -6,15 +6,20 @@ Keep one word locked in the centre of the frame while newspapers, magazines, pos
 
 It works three ways:
 
-- **As an app.** [Open it in your browser](https://samuelbernardd.github.io/headline-match-cut/), or download [`docs/index.html`](docs/index.html) to use it offline. Nothing you type leaves your computer.
+- **As an app.** [Open it in your browser](https://samuelbernardd.github.io/headline-match-cut/), or download [`docs/index.html`](docs/index.html) to use it offline. Your word only leaves your computer if you search for real articles.
 - **As a Mac app.** [Download it](https://github.com/samuelbernardd/headline-match-cut/releases/latest), with its own icon and window. See [Mac app](#mac-app) for the first launch.
 - **As a skill for Claude.** Ask for "a match cut for the word Midnight, for our album launch". Claude writes original headlines and articles about your subject, then renders the video.
 
 ## What it does
 
-- Any word or short phrase, up to 24 characters
-- 22 kinds of publication in 10 typeface families, on simulated paper, folds, halftones and ink
-- 9:16, 16:9 and 4:5, each laid out separately
+- Any word or short phrase, up to 24 characters, always on the same spot
+- **Understands meaning.** Tell it what your word means and what to avoid. HARVEST the revival and HARVEST the wheat crop make different films
+- **Four headline modes.** Authentic finds real published headlines and links every source. Generated writes original ones. Hybrid mixes them. Manual uses yours
+- **Keep the words, change the world.** One button gives approved headlines a completely new look
+- 28 kinds of publication in 13 typeface families, on simulated paper, folds, halftones and ink
+- 14 ways for paper to arrive, in 7 motion styles, or clean hard cuts
+- A memory of past films, so new ones do not repeat, and a seed that brings any film back
+- 9:16, 16:9, 4:5 and 1:1, each laid out separately
 - MP4, WebM, PNG stills and PNG sequences at 1080p or 4K, 24 to 60 fps
 - No watermark, account or tracking
 - Every line of text can be reviewed, edited or removed before export
@@ -35,7 +40,7 @@ git clone https://github.com/samuelbernardd/headline-match-cut
 zsh headline-match-cut/mac/build.sh ~/Applications
 ```
 
-The app runs offline and remembers your last project. It makes MP4 most reliably; its WebM export can skip frames.
+The app works offline, except when searching for real articles, and remembers your last project. It makes MP4 most reliably; its WebM export can skip frames.
 
 ## Install the skill
 
@@ -58,11 +63,12 @@ Without them, Claude gives you the app file and you press Export yourself.
 ## Use it without Claude
 
 ```bash
-python3 scripts/render.py docs/index.html --word "Momentum" --aspect 9:16,16:9
+python3 scripts/render.py docs/index.html --word "Momentum" --context "business growth" --aspect 9:16,16:9
+python3 scripts/render.py docs/index.html --word "Freedom" --worlds 5
 python3 scripts/build.py --pack examples/coffee.json --out coffee.html
 ```
 
-[`references/text-pack.md`](references/text-pack.md) explains how to write text for your own word.
+[`references/text-pack.md`](references/text-pack.md) explains how to write text for your own word, and [`references/how-it-works.md`](references/how-it-works.md) explains the code.
 
 To host your own copy, fork this repository and turn on GitHub Pages for the `docs` folder in its settings.
 
@@ -70,6 +76,8 @@ To host your own copy, fork this repository and turn on GitHub Pages for the `do
 
 - **Flashing:** these films cut up to 12 times a second. Warn your audience, or turn on Reduced flashing, which caps it at 5 and evens out brightness. It is not a certified photosensitivity test.
 - **Browsers:** Chrome gives the best results. In Safari's engine, WebM export can skip frames, so use MP4 there.
+- **Real headlines:** they belong to their publishers. Each one is shown with its source so you can check you may use it. The built-in filter matches words, so read the list before you export.
+- **Search:** the app asks about 40 publications directly. The Mac app can also open pages from a wider news index to check them. In a browser, run `python3 scripts/articles.py serve docs/index.html` for the same.
 - **Languages:** the bundled typefaces cover Western European Latin alphabets only. The built-in text is English.
 - **Honest use:** the pages are fiction. Please do not use them to imitate real publications or to pass invented news off as real.
 
