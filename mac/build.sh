@@ -22,7 +22,7 @@ cat > "$app/Contents/Info.plist" <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>Headline Match Cut</string><key>CFBundleDisplayName</key><string>Headline Match Cut</string>
 <key>CFBundleIdentifier</key><string>io.github.samuelbernardd.headline-match-cut</string><key>CFBundleExecutable</key><string>HeadlineMatchCut</string>
-<key>CFBundleIconFile</key><string>icon</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0</string><key>CFBundleVersion</key><string>1</string>
+<key>CFBundleIconFile</key><string>icon</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>2.0</string><key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>13.3</string><key>NSHighResolutionCapable</key><true/><key>LSApplicationCategoryType</key><string>public.app-category.video</string>
 </dict></plist>
 P
