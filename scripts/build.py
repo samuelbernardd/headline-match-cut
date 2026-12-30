@@ -72,7 +72,9 @@ def build(pack):
     parts = [script('snapshot', snapshot),
              script('mp4-muxer 5.2.2, MIT License, Copyright (c) 2023 Vanilagy', read('lib/mp4-muxer.js')),
              script('webm-muxer 5.1.4, MIT License, Copyright (c) 2022 Vanilagy', read('lib/webm-muxer.js')),
-             script('text', lib), script('engine', read('engine.js')), script('export', read('export.js')),
+             script('text', lib), script('words', read('words.js').replace('/*WRITER*/', (ROOT / 'assets/packs/writer.txt').read_text(encoding='utf8').replace('\\', '\\\\').replace('`', '\\`').replace('${', '\\${'))),
+             script('sources', read('sources.js').replace('/*PUBS*/[]', js(json.loads((ROOT / 'assets/packs/publications.json').read_text(encoding='utf8'))))),
+             script('engine', read('engine.js')), script('memory', read('memory.js')), script('export', read('export.js')),
              script('interface', read('app.js').replace('/* ---- wiring ---- */', '/* ---- wiring ---- */\n' + source, 1))]
     return f'''<!DOCTYPE html>
 <html lang="en">

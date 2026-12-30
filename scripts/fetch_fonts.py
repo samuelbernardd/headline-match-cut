@@ -8,10 +8,11 @@ F={'anton':('Anton','400'),'league':('Oswald','700'),'playfair':('Playfair Displ
 'garamond':('EB Garamond','500'),'basker':('Libre Baskerville','700'),'crimson':('Crimson Pro','400'),
 'alfa':('Alfa Slab One','400'),'zilla':('Zilla Slab','700'),'bevan':('Bevan','400'),
 'caveat':('Caveat','700'),'grace':('Covered By Your Grace','400'),'nothing':('Nothing You Could Do','400'),
-'fell':('IM Fell English','400'),'fellsc':('IM Fell Great Primer SC','400')}
+'fell':('IM Fell English','400'),'fellsc':('IM Fell Great Primer SC','400'),
+'abril':('Abril Fatface','400'),'krona':('Krona One','400'),'instri':('Instrument Serif','ital@1'),'playi':('Playfair Display','ital,wght@1,700'),'cormo':('Cormorant Garamond','300'),'newsl':('Newsreader','300')}
 out=[];tot=0
 for k,(n,w) in F.items():
-    css=urllib.request.urlopen(urllib.request.Request('https://fonts.googleapis.com/css2?family=%s:wght@%s&display=block'%(n.replace(' ','+'),w),headers=UA)).read().decode()
+    css=urllib.request.urlopen(urllib.request.Request('https://fonts.googleapis.com/css2?family=%s:%s&display=block'%(n.replace(' ','+'),w if '@' in w else 'wght@'+w),headers=UA)).read().decode()
     b=[x for x in css.split('/*') if x.startswith(' latin */')][-1]
     u=re.search(r'url\((.*?)\)',b).group(1)
     d=urllib.request.urlopen(urllib.request.Request(u,headers=UA)).read();tot+=len(d)
